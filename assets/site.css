@@ -751,14 +751,14 @@ html[lang="en"] #feed-title { font: 1.22rem/1.4 var(--pixel); letter-spacing: 0;
   position: relative; display: grid;
   grid-template-columns: 7rem minmax(0, 1fr) auto;
   align-items: baseline; align-content: start;
-  gap: .52rem 1.35rem;
-  padding-block: 1.85rem;
+  gap: .35rem 1.35rem;
+  padding-block: 1.125rem;
   border-bottom: 1px solid var(--border);
 }
 .entry h3 { font-weight: 550; font-size: 1.35rem; line-height: 1.45; overflow-wrap: anywhere; }
 .entry h3 a::after { content: ''; position: absolute; inset: 0; }
 .entry p {
-  grid-column: 2; color: var(--dim); overflow-wrap: anywhere;
+  grid-column: 2; color: var(--dim); line-height: 1.55; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   min-height: 2lh; overflow: hidden;
 }
@@ -995,7 +995,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .section-title { font-size: 1.18rem; gap: .36rem; }
   .feed-bar { gap: .55rem 1rem; }
   .categories { gap: .8rem; font-size: .875rem; }
-  .entry { padding-block: 1.32rem; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem .8rem; }
+  .entry { padding-block: .875rem; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .8rem; }
   .entry h3 { font-size: 1.15rem; grid-area: 2 / 1 / auto / -1; }
   .entry p, .entry .tag-list { grid-column: 1 / -1; }
   .entry-arrow { grid-area: 1 / 2; }
