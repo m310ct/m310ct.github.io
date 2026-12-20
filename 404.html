@@ -36,7 +36,7 @@
     
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   </script>
-  <link rel="stylesheet" href="/journal/assets/site.css?v=e704b7c6f24e">
+  <link rel="stylesheet" href="/journal/assets/site.css?v=ec501925372d">
   
   <script defer src="/journal/assets/site.js"></script>
   
@@ -101,17 +101,19 @@
   </script>
   <main id="main" class="wrap flex-1">
     <section class="lost">
+  <h1 class="sr-only">404 <span class="localized" lang="zh-CN">没有找到这个页面。</span><span class="localized" lang="en">Page not found.</span></h1>
   <div class="lost-stage">
-    <button type="button" class="lost-ask" disabled aria-describedby="sequence"
-      aria-label="问兔子下一项是多少" data-en-label="Ask the rabbit what comes next">
-      <span class="lost-bubble">
-        <svg viewBox="0 0 113 32" fill="none" stroke="currentColor" stroke-width="1" shape-rendering="crispEdges" aria-hidden="true">
-          <path d="M5 1H101V3H103V5H105V18H108V21H112V23H105V27H103V29H101V31H5V29H3V27H1V5H3V3H5Z"/>
-        </svg>
-        <span id="sequence" aria-live="polite" aria-atomic="true">2, 4, 6, 8, <span id="answer">?</span></span>
-      </span>
-      <svg class="lost-rabbit" viewBox="-3 -14 45 62" fill="none" shape-rendering="crispEdges" aria-hidden="true">
-          <style>
+    <button type="button" class="lost-ask" disabled aria-describedby="lost-speech lost-reply"
+      aria-label="再听兔子说一句" data-en-label="Hear another line from the rabbit">
+      <span class="lost-pair">
+        <span class="lost-bubble">
+          <svg viewBox="0 0 113 32" fill="none" stroke="currentColor" stroke-width="1" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M5 1H101V3H103V5H105V18H108V21H112V23H105V27H103V29H101V31H5V29H3V27H1V5H3V3H5Z"/>
+          </svg>
+          <span id="lost-speech"><code translate="no"><span>$</span> cd ~</code></span>
+        </span>
+        <svg class="lost-rabbit" viewBox="-3 -14 45 62" fill="none" shape-rendering="crispEdges" aria-hidden="true">
+            <style>
     /* Inline follows the blog. Opened on its own, the SVG follows the device. */
     .rabbit .rabbit-day { display: none; }
     html[data-theme="light"] .rabbit .rabbit-day { display: inline; }
@@ -220,13 +222,8 @@
     <path fill="#fff1a3" d="M20 29H21V31H20V32H19V30H20Z"/>
   </g>
 
-      </svg>
-    </button>
-    
-    <a class="lost-number" href="/journal/posts/next-number/"
-      aria-label="读文章《2、4、6、8，下一项一定是 10 吗？》" data-en-label="Read the essay: 2, 4, 6, 8 — Must 10 come next?"
-      title="下一项一定是 10 吗？" data-en-title="Must 10 come next?">
-    
+        </svg>
+      </span>
       <svg viewBox="0 0 210 78" shape-rendering="crispEdges" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <path id="lost-four" fill-rule="evenodd" d="M24 0H40V32H48V44H40V56H26V44H0V28H4V24H8V20H12V16H16V12H20V6H24ZM26 16H24V20H20V24H16V28H12V32H26Z"/>
@@ -266,30 +263,130 @@
   </g>
 </svg>
 
-    
-      <span class="lost-hint" hidden><span class="localized" lang="zh-CN">下一项一定是 10 吗？</span><span class="localized" lang="en">Must 10 come next?</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
-    </a>
-    
-    <h1><span class="sr-only">404 </span><span class="localized" lang="zh-CN">没有找到这个页面。</span><span class="localized" lang="en">Page not found.</span></h1>
+    </button>
+    <p id="lost-reply" role="status"><span class="localized" lang="zh-CN">没有找到这个页面。</span><span class="localized" lang="en">Page not found.</span></p>
   </div>
   <a class="lost-home" href="/journal/"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span class="localized" lang="zh-CN">返回首页</span><span class="localized" lang="en">Back to home</span></a>
 </section>
+
+<template data-voice="dark">
+  <code translate="no"><span>mov</span> eax, 0x194</code>
+  <span><span class="localized" lang="zh-CN">换成十进制，还是 404。</span><span class="localized" lang="en">In decimal, it’s still 404.</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>jmp</span> $</code>
+  <span><span class="localized" lang="zh-CN">咦，我们刚才是不是来过？</span><span class="localized" lang="en">Wait, haven’t we been here before?</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>xor</span> eax, eax</code>
+  <span><span class="localized" lang="zh-CN">糟了，我把线索清零了。</span><span class="localized" lang="en">Oops. I zeroed out the clues.</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>nop</span></code>
+  <span><span class="localized" lang="zh-CN">遵照指令，什么也没做。</span><span class="localized" lang="en">I did nothing. As instructed.</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>$</span> whoami</code>
+  <span><span class="localized" lang="zh-CN">一只兔子。你呢？</span><span class="localized" lang="en">A rabbit. And you?</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>$</span> cat /dev/null</code>
+  <span><span class="localized" lang="zh-CN">我读完了。你呢？</span><span class="localized" lang="en">I’m done reading. Are you?</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>$</span> pwd</code>
+  <span><span class="localized" lang="zh-CN">正好，我也想知道咱们在哪儿。</span><span class="localized" lang="en">I was wondering where we were, too.</span></span>
+</template>
+
+<template data-voice="dark">
+  <code translate="no"><span>$</span> cd ~</code>
+  <span><span class="localized" lang="zh-CN">回家的路我倒是记得。</span><span class="localized" lang="en">I do remember the way home.</span></span>
+</template>
+
+
+<template data-voice="light">
+  <span title="Plato · Republic 515a"><span lang="grc" translate="no">τὰς σκιὰς</span><small><span class="localized" lang="zh-CN">影子</span><span class="localized" lang="en">Shadows</span></small></span>
+  <span><span class="localized" lang="zh-CN">若网址是影子，什么投下了它？</span><span class="localized" lang="en">If a URL is a shadow, what casts it?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Republic 515c"><span lang="grc" translate="no">πρὸς τὸ φῶς</span><small><span class="localized" lang="zh-CN">朝向光</span><span class="localized" lang="en">Towards the light</span></small></span>
+  <span><span class="localized" lang="zh-CN">若光刺眼，你会回到洞里吗？</span><span class="localized" lang="en">If the light hurts, would you return to the cave?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Republic 515a"><span lang="grc" translate="no">ὁμοίους ἡμῖν</span><small><span class="localized" lang="zh-CN">和我们一样</span><span class="localized" lang="en">Like us</span></small></span>
+  <span><span class="localized" lang="zh-CN">洞里的人，知道自己在洞里吗？</span><span class="localized" lang="en">Do those in the cave know they’re in one?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Meno 81d"><span lang="grc" translate="no">τὸ ζητεῖν</span><small><span class="localized" lang="zh-CN">探寻</span><span class="localized" lang="en">Seeking</span></small></span>
+  <span><span class="localized" lang="zh-CN">若不知所寻，遇见了又怎会认出？</span><span class="localized" lang="en">How would you recognize the unknown?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Meno 81d"><span lang="grc" translate="no">ἀνάμνησις</span><small><span class="localized" lang="zh-CN">回忆</span><span class="localized" lang="en">Recollection</span></small></span>
+  <span><span class="localized" lang="zh-CN">若你还记得这一页，它就消失了吗？</span><span class="localized" lang="en">If you remember this page, is it gone?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Theaetetus 155d"><span lang="grc" translate="no">τὸ θαυμάζειν</span><small><span class="localized" lang="zh-CN">惊奇</span><span class="localized" lang="en">Wonder</span></small></span>
+  <span><span class="localized" lang="zh-CN">你为何以为这里该有一页？</span><span class="localized" lang="en">Why did you expect a page here?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Protagoras 343b"><span lang="grc" translate="no">Γνῶθι σαυτόν</span><small><span class="localized" lang="zh-CN">认识你自己</span><span class="localized" lang="en">Know thyself</span></small></span>
+  <span><span class="localized" lang="zh-CN">朋友，方才你要找的究竟是什么？</span><span class="localized" lang="en">Friend, what exactly were you looking for?</span></span>
+</template>
+
+<template data-voice="light">
+  <span title="Plato · Protagoras 343b"><span lang="grc" translate="no">Μηδὲν ἄγαν</span><small><span class="localized" lang="zh-CN">凡事有度</span><span class="localized" lang="en">Nothing in excess</span></small></span>
+  <span><span class="localized" lang="zh-CN">再点一次，算不算过度？</span><span class="localized" lang="en">Would one more click be too many?</span></span>
+</template>
+
 <script>
   {
     const ask = document.querySelector('.lost-ask')
-    const answer = document.getElementById('answer')
     const rabbit = ask.querySelector('.lost-rabbit')
-    const hint = document.querySelector('.lost-hint')
-    const answers = ['10', '34', '404']
-    let next = 0
+    const speech = document.getElementById('lost-speech')
+    const reply = document.getElementById('lost-reply')
+    const historyByTheme = new Map()
+
+    // Draw each line once per round, including across reloads in this tab.
+    function speak() {
+      const theme = document.documentElement.dataset.theme
+      const key = 'rabbit-404-' + theme
+      const lines = [...document.querySelectorAll('template[data-voice="' + theme + '"]')]
+      let seen = historyByTheme.get(theme)
+      if (!seen) {
+        try { seen = sessionStorage.getItem(key)?.split(' ') } catch {}
+        seen ??= []
+      }
+      let choices = lines.filter((_, i) => !seen.includes(String(i)))
+      if (!choices.length) {
+        choices = lines.filter((_, i) => String(i) !== seen.at(-1))
+        seen = []
+      }
+      const line = choices[Math.floor(Math.random() * choices.length)] || lines[0]
+      seen.push(String(lines.indexOf(line)))
+      historyByTheme.set(theme, seen)
+      try { sessionStorage.setItem(key, seen.join(' ')) } catch {}
+
+      speech.replaceChildren(line.content.firstElementChild.cloneNode(true))
+      reply.replaceChildren(line.content.lastElementChild.cloneNode(true))
+    }
+
+    speak()
+    new MutationObserver(speak).observe(document.documentElement, { attributeFilter: ['data-theme'] })
     ask.disabled = false
     ask.addEventListener('click', () => {
-      answer.textContent = answers[next]
-      next = (next + 1) % answers.length
-      if (hint) {
-        document.querySelector('.lost h1').classList.add('sr-only')
-        hint.hidden = false
-      }
+      speak()
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
         rabbit.animate({ transform: ['translateY(0)', 'translateY(-10%)', 'translateY(0)'] }, { duration: 280, easing: 'ease-out' })
       }
