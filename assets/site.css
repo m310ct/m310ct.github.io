@@ -658,8 +658,8 @@ article[lang|="zh"] :is(.toc-list, .endnotes) .localized[lang="zh-CN"] { display
 @media (prefers-reduced-motion: no-preference) {
   /* Transition the surfaces that use the palette, without animating every math glyph. */
   body, a, button, .site-header, #nav, .tools, .brand svg,
-  .hero, .introduction h1, .introduction p, .socials, .entry, .entry p, .feed-bar,
-  .date, .tag-list, .categories, .year, .cloud span, footer.wrap, .section-title::before,
+  .hero, .introduction h1, .introduction p, .socials, .entry, .entry p, #feed-title,
+  .date, .tag-list, .year, .cloud span, footer.wrap, .section-title::before,
   .toc, .toc summary, .post-nav, .post-nav a > span:first-child, .endnotes,
   .prose :is(pre, code, blockquote, th, td, hr, [class^="hljs-"]), .prose h2::before {
     transition: background-color .28s ease, color .28s ease, border-color .28s ease;
@@ -738,14 +738,13 @@ html[lang="en"] #language { font: inherit; font-size: .875rem; font-weight: 500;
 @media (prefers-reduced-motion: reduce), print { #intro:not([hidden]) { display: none; } }
 
 .feed { padding-top: 1rem; }
-.feed-bar { padding-bottom: .95rem; border-bottom: 1px solid var(--border); justify-content: space-between; color: var(--dim); }
-#feed-title { font-size: .94rem; font-weight: 500; letter-spacing: .08em; }
+#feed-title {
+  padding-bottom: .95rem; border-bottom: 1px solid var(--border); color: var(--dim);
+  font-size: .94rem; font-weight: 500; letter-spacing: .08em;
+}
 html[lang="en"] #feed-title { font: 1.22rem/1.4 var(--pixel); letter-spacing: 0; }
 .section-title { display: flex; align-items: center; gap: .65rem; font-weight: 650; font-size: 1.375rem; line-height: 1.5; letter-spacing: .02em; }
 .section-title::before { content: '#'; font: 1.9rem/1 var(--pixel); color: var(--accent); }
-.categories { font-size: .9rem; gap: 1.25rem; }
-.categories button { padding-block: .25rem; overflow-wrap: anywhere; }
-.categories [aria-pressed="true"] { color: var(--accent); }
 .entries { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
 .entry {
   position: relative; display: grid;
@@ -993,8 +992,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .desk { width: min(70%, 15rem); margin: 0; }
   .feed { padding-top: 1.65rem; }
   .section-title { font-size: 1.18rem; gap: .36rem; }
-  .feed-bar { gap: .55rem 1rem; }
-  .categories { gap: .8rem; font-size: .875rem; }
   .entry { padding-block: .875rem; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .8rem; }
   .entry h3 { font-size: 1.15rem; grid-area: 2 / 1 / auto / -1; }
   .entry p, .entry .tag-list { grid-column: 1 / -1; }

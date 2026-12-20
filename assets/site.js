@@ -66,26 +66,6 @@ document.addEventListener('click', event => {
   if (!menuButton.contains(event.target)) showMenu(false)
 })
 
-const filters = document.querySelectorAll('.categories button')
-
-function updateCategories() {
-  if (!filters.length) return
-  let value
-  try { value = decodeURIComponent(location.hash.slice(1)) } catch { value = '' }
-  const current = [...filters].find(button => button.dataset.category === value) ||
-    [...filters].find(button => button.dataset.names && JSON.parse(button.dataset.names).some(name => name.toLowerCase() === value.toLowerCase())) || filters[0]
-  filters.forEach(button => button.setAttribute('aria-pressed', String(button === current)))
-  document.querySelectorAll('.entry').forEach(entry => {
-    entry.hidden = !!current.dataset.category && entry.dataset.category !== current.dataset.category
-  })
-}
-filters.forEach(button => button.addEventListener('click', () => {
-  const category = button.dataset.category
-  history.replaceState(null, '', category ? '#' + encodeURIComponent(category) : location.pathname)
-  updateCategories()
-}))
-window.addEventListener('hashchange', updateCategories)
-updateCategories()
 document.querySelector('footer a[href="#top"]').addEventListener('click', event => {
   event.preventDefault()
   window.scrollTo(0, 0)
@@ -168,7 +148,7 @@ async function openSearch() {
       if (!response.ok) throw Error()
       const posts = await response.json()
       index = posts.map(post => {
-        const terms = (post.keywords || [post.category, ...post.tags]).map(name => '#' + name)
+        const terms = (post.keywords || post.tags).map(name => '#' + name)
         for (const version of [post, ...post.translations]) {
           version.text = [version.title, ...terms, version.description, version.body].join(' ').toLowerCase()
         }
