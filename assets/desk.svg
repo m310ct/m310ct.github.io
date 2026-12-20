@@ -1,0 +1,110 @@
+<svg class="desk" viewBox="0 0 188 122" fill="none" shape-rendering="crispEdges" role="img" aria-label="一台老电脑、咖啡和一只黑猫" data-en-label="A vintage computer, a cup of coffee and a black cat" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    svg:root { --accent: #299c73; --art-line: #639684; --shadow: #072d2438; }
+    @media (prefers-reduced-motion: no-preference) {
+      .desk .eyes { animation: desk-blink 7s steps(1,end) infinite; }
+      @keyframes desk-blink { 96% { transform: translateY(52px) scaleY(.25); } 98% { transform: none; } }
+      .desk .steam { animation: desk-steam 3.6s ease-in-out infinite alternate; }
+      @keyframes desk-steam { to { opacity: .35; transform: translateY(-3px); } }
+    }
+  </style>
+  <defs>
+    <pattern id="scan" width="1" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#050f17" opacity=".25" d="M0 0h1v1H0z"/>
+    </pattern>
+    <pattern id="shade" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#14352f" opacity=".55" d="M0 0h1v1H0zM1 1h1v1H1z"/>
+    </pattern>
+    <pattern id="keys" width="5" height="3" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+      <path fill="#22514c" d="M0 0h5v3H0z"/>
+      <path fill="#bce0ce" d="M0 0h4v1H0z"/>
+      <path fill="#779e94" d="M0 1h4v1H0z"/>
+    </pattern>
+    <radialGradient id="glass">
+      <stop stop-color="#105140"/>
+      <stop offset="1" stop-color="#062620"/>
+    </radialGradient>
+    <path id="spark" d="M-1 -5h2v3h1v1h3v2H2v1H1v3H-1V2H-2V1H-5V-1H-2V-2H-1z"/>
+    <path id="tiny" d="M0 -2h1v2h2v1H1v2H0V1h-2V0h2z"/>
+  </defs>
+
+  <!-- Phosphor flecks, reflection and contact shadows -->
+  <g fill="var(--accent)">
+    <use href="#spark" x="25" y="40"/>
+    <use href="#spark" x="156" y="26"/>
+    <use href="#tiny" x="33" y="15"/>
+    <use href="#tiny" x="174" y="53"/>
+    <path d="M12 57h1v1h-1zM141 7h2v2h-2zM164 39h1v1h-1zM7 36h1v1H7zM167 67h2v2h-2zM54 4h1v1h-1z"/>
+  </g>
+  <g fill="var(--art-line)">
+    <use href="#tiny" x="148" y="43"/>
+    <use href="#tiny" x="11" y="22"/>
+    <path d="M4 95h11v1H4zM25 95h145v1H25zM172 95h14v1h-14zM7 99h13v1H7zM22 99h3v1h-3zM153 100h19v1h-19zM145 104h9v1h-9zM27 110h10v1H27zM118 110h7v1h-7z"/>
+  </g>
+  <path fill="var(--shadow)" d="M9 95h7v-2h20v-2h14v-3h96v2h17v2h14v4h-18v2h-36v3h13v2h8v3h-4v2h-22v4h-4v2H37v-1h-7v-5h4v-4h29v-5H30v-1H9z"/>
+
+  <!-- Monitor housing and vents -->
+  <path fill="#061c19" stroke="#061c19" stroke-width="3" d="M47 17h3v-2h4v-1h4v-1h4v-1h4v-1h4v-1h57v1h4v2h3v3h2v65h-2v3h-3v4h-6v2h-5v2h-6v2H50v-1h-2v-5h-2V19h1z"/>
+  <path fill="#8cbbab" d="M47 17h3v-2h4v-1h4v-1h4v-1h4v-1h4v-1h57v1h4v2h-8v2h-5v2h-7v2H47z"/>
+  <path fill="#d4f6df" d="M48 17h3v-1h4v-1h4v-1h4v-1h5v-1h3v-1h53v1h-4v1h-4v1h-4v2h-4v1z"/>
+  <path fill="#427568" d="M113 17h5v-2h5v-2h9v2h2v2h1v64h-3v3h-5v2h-6v2h-8z"/>
+  <path fill="#609586" d="M115 17h4v-2h4v-1h7v2h-3v2h-4v4h-2v57h-2v4h-4z"/>
+  <path fill="#234f46" d="M132 17h2v2h1v62h-2v2h-3V70h1V22h1zM117 84h3v-2h6v-2h5v3h-4v3h-5v2h-5z"/>
+  <path fill="url(#shade)" d="M124 42h7v40h-7zM119 67h5v17h-5z"/>
+  <path fill="#193d38" d="M119 26h2v15h-2zM123 25h2v15h-2zM127 24h2v15h-2zM131 23h2v15h-2z"/>
+  <path fill="#80ad9a" d="M119 41h2v1h-2zM123 40h2v1h-2zM127 39h2v1h-2zM131 38h2v1h-2z"/>
+  <path fill="#628b7f" d="M49 85h68v7H49z"/>
+  <path fill="#31594f" d="M113 88h5v-2h5v-2h7v4h-5v2h-5v2h-6v1h-1z"/>
+  <path fill="#0b3029" d="M49 87h67v2H49zM50 92h64v2H50zM116 87h4v-2h6v-2h6v2h-6v2h-6v2h-4z"/>
+
+  <!-- Warm silver front bezel -->
+  <path fill="#527c70" d="M48 17h65v1h2v2h1v65h-1v2H47v-1h-1V19h2z"/>
+  <path fill="#99bfad" d="M48 17h64v2h2v65h-2v1H47v-1h-1V19h2z"/>
+  <path fill="#badbca" d="M48 17h62v2h2v58h-1v4h-3v2H48v-1h-2V19h2z"/>
+  <path fill="#e0f7dc" d="M48 17h62v1h2v1H50v1h-2v61h-1v-1h-1V19h2z"/>
+  <path fill="#789f8e" d="M53 22h53v1h3v2h1v39h-1v2h-3v1H53v-1h-2v-2h-1V26h1v-2h2z"/>
+  <path fill="#e1f8e4" d="M51 64h2v1h53v-1h2V26h2v39h-1v2h-2v1H53v-1h-2z"/>
+  <path fill="#345c50" d="M54 23h51v1h2v2h1v36h-2v2H54v-1h-2V26h1v-2h1z"/>
+  <path fill="#041b19" d="M57 25h45v1h3v2h1v32h-1v2h-3v1H57v-1h-2v-2h-1V29h1v-2h2z"/>
+  <g class="screen">
+  <path fill="url(#glass)" d="M60 27h40v1h3v2h1v28h-1v2h-3v1H59v-1h-2v-2h-1V31h1v-2h3z"/>
+  <path fill="#317564" opacity=".65" d="M58 32h1v-2h3v-1h18v1H64v1h-3v2h-1v6h-2zM101 52h1v5h-1v1h-3v-1h2v-2h1z"/>
+  <path fill="url(#scan)" d="M57 30h46v28H57z"/>
+  <path fill="#60ffac" d="M68 37h4v2h2v2h2v2h2v3h-2v2h-2v2h-2v2h-4v-3h2v-2h2v-2h2v-1h-2v-2h-2v-2h-2zM80 49h11v3H80z"/>
+  </g>
+  <path fill="#e5f5de" d="M83 75h25v3H83zM52 73h7v7h-7z"/>
+  <path fill="#6f9688" d="M82 73h27v3H82zM52 72h7v7h-7z"/>
+  <path fill="#123833" d="M83 74h25v2H83zM53 73h5v5h-5z"/>
+  <path fill="#5bffd1" d="M54 74h3v2h-3z"/>
+  <path fill="#87ae9e" d="M100 79h6v1h-6zM111 68h1v10h-1z"/>
+
+  <!-- Cord, keyboard and mouse -->
+  <path stroke="#457e6b" d="M51 90H41v1h-3v2h-3v5h3v2h6M128 91v3h-3v2h-2v2h5v3"/>
+  <path fill="#061b19" d="M44 95h73v2h1v12h-2v2H32v-1h-2v-5h2v-2h3v-2h3v-2h3v-2h3zM126 99h9v2h3v2h2v3h-2v2h-14v-2h-2v-5h2v-1h2z"/>
+  <path fill="#567c70" d="M32 105h82v-7h2v10h-2v1H32z"/>
+  <path fill="#cfe9d6" d="M44 96h70v3h-1v4h-1v3H32v-1h2v-2h3v-2h2v-2h3v-2h2z"/>
+  <path fill="url(#keys)" d="M45 97h65v3h-1v3h-1v2H38v-2h2v-2h2v-2h3z"/>
+  <path fill="#214c42" d="M50 102h31v3H50zM92 97h2v3h-2v3h-2v2h-2v-3h2v-2h2z"/>
+  <path fill="#c7e1ce" d="M53 102h27v1H53zM124 101h3v-1h6v1h3v2h1v2h-13z"/>
+  <path fill="#719789" d="M124 104h9v-1h4v1h1v2h-2v1h-11v-1h-1z"/>
+  <path fill="#416458" d="M129 100h1v2h-1zM124 102h11v1h-11z"/>
+
+  <!-- Enamel mug -->
+  <path fill="#0a2623" d="M16 75h15v1h2v16h-2v2h-2v1H16v-1h-2v-3h-2v-1H9v-2H7v-7h2v-2h4v-3h3zM10 82v5h3v-5z" fill-rule="evenodd"/>
+  <path fill="#86ae97" d="M10 80h5v2h-5v5h4v2h-4v-1H8v-7h2z"/>
+  <path fill="#679485" d="M15 77h16v14h-2v2H17v-1h-2z"/>
+  <path fill="#c0e3c8" d="M15 77h13v12h-1v2H17v-1h-2z"/>
+  <path fill="#e1f2d6" d="M16 76h13v1h2v2H15v-2h1zM16 81h2v7h-2z"/>
+  <path fill="#224039" d="M17 77h12v2H17zM20 83h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
+  <path class="steam" fill="#749789" d="M18 72v-4h-2v-4h2v-3h2v4h-2v2h2v5zM25 71v-3h-2v-4h2v-3h2v4h-2v2h2v4z"/>
+
+  <!-- Little black cat -->
+  <path fill="#091d1a" stroke="#091d1a" stroke-width="2" d="M138 73h-2v-3h-1V56h2v1h2v2h2v2h8v-2h2v-2h2v-1h2v14h-1v4h-2v2h3v2h2v3h2v4h1v5h4v-2h3v-3h2v-5h3v-2h5v2h1v3h-5v5h-2v3h-3v2h-4v2h-31v-3h2v-8h2v-4h2v-4h-1z"/>
+  <path fill="#487568" d="M136 57h1v2h2v2h2v1h9v-2h2v-2h2v13h-2v3h-2v3h4v2h2v2h1v4h2v6h6v-2h3v-3h2v-5h2v-2h5v2h-3v2h-2v5h-2v3h-3v2h-5v1h-28v-2h2v-8h2v-4h2v-5h-2v-3h-2z"/>
+  <path fill="#122d2c" d="M137 60h1v2h3v1h9v-1h2v-2h2v11h-2v2h-2v3h2v2h3v3h2v4h1v8h-21v-9h2v-4h1v-5h-2v-4h-1z"/>
+  <path fill="#0a1e20" d="M138 66h14v4h-1v3h-2v4h3v4h2v5h2v7h-9v-1h3v-2h-2v-3h-4v5h-4V80h1v-5h-1v-2h-2z"/>
+  <path fill="#77aa91" d="M136 57h2v2h-1v7h-1zM141 61h8v1h-8zM153 57h1v4h-1zM137 84h1v6h-1zM139 76h2v4h-2zM170 81h2v3h-2z"/>
+  <path fill="#396559" d="M143 83h1v6h-1zM140 90h1v3h-1zM147 86h1v6h-1zM148 85h2v1h-2zM150 84h4v1h-4zM139 63h1v2h-1zM151 63h1v2h-1z"/>
+  <path fill="#c1e8c5" d="M144 72h2v1h-2zM135 92h3v2h-4v-1h1zM142 92h3v2h-4v-1h1z"/>
+  <path class="eyes" fill="#8dffc0" d="M139 68h3v3h-3zM148 68h3v3h-3z"/>
+</svg>

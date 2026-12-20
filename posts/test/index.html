@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-titles="[[&#34;zh-CN&#34;,&#34;测试文章 · m310ct&#34;],[&#34;en&#34;,&#34;Test post · m310ct&#34;]]">测试文章 · m310ct</title>
+  <meta name="description" content="你好，世界。">
+  <link rel="icon" href="/journal/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="m310ct" href="/journal/rss.xml">
+  <link rel="preload" href="/journal/assets/dos.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    const preferredLanguage = () => {
+      try {
+        const saved = localStorage.getItem('ui-language')
+        if (saved === 'en' || saved === 'zh-CN') return saved
+      } catch {}
+      return /^zh\b/i.test(navigator.language || 'zh') ? 'zh-CN' : 'en'
+    }
+    const originalTitle = document.title
+    function setPageLanguage(language) {
+      
+      // The translated byline and footer can wrap differently on narrow screens.
+      if (document.documentElement.lang !== language) document.dispatchEvent(new Event('ui-language-changing'))
+      
+      document.documentElement.lang = language
+      const title = document.querySelector('title[data-en]')
+      if (title) document.title = language === 'en' ? title.dataset.en : originalTitle
+    }
+    setPageLanguage(preferredLanguage())
+    // Each inactive edition has its own fragment and anchor IDs.
+    function pageNodes(selector) {
+      const nodes = [...document.querySelectorAll(selector)]
+      for (const template of document.querySelectorAll('template.edition')) {
+        nodes.push(...template.content.querySelectorAll(selector))
+      }
+      return nodes
+    }
+    
+    const versionTitles = new Map(JSON.parse(document.querySelector('title').dataset.titles))
+    const sourceLang = versionTitles.keys().next().value
+    function readingLanguage(url = new URL(location.href)) {
+      const requested = url.searchParams.get('read')?.toLowerCase()
+      const selected = [...versionTitles.keys()].find(lang => lang.toLowerCase() === (requested === 'zh' ? 'zh-cn' : requested))
+      const preferred = document.documentElement.lang
+      return selected || (versionTitles.has(preferred) ? preferred : sourceLang)
+    }
+    const firstVersion = readingLanguage()
+    document.documentElement.dataset.read = firstVersion
+    document.title = versionTitles.get(firstVersion)
+    if (firstVersion !== sourceLang) document.documentElement.classList.add('selecting-version')
+    
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
+  </script>
+  <link rel="stylesheet" href="/journal/assets/site.css">
+  
+  <script defer src="/journal/assets/site.js"></script>
+  
+  
+  
+</head>
+<body id="top" class="min-h-screen flex flex-col">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" class="absolute size-0" aria-hidden="true">
+  <symbol id="terminal" viewBox="0 0 28 22"><path fill="currentColor" stroke="none" d="M0 0h5v3h3v3h3v3h3v4h-3v3H8v3H5v3H0v-4h3v-3h3v-3h3v-2H6V7H3V4H0zM15 18h13v4H15z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.5v2.2m0 16.6v2.2M1.5 12h2.2m16.6 0h2.2M4.57 4.57l1.57 1.57m11.72 11.72 1.57 1.57m0-14.86-1.57 1.57M6.14 17.86l-1.57 1.57"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2a9 9 0 1 0 10.8 10.8Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8C5.7.8.6 5.94.6 12.27a11.46 11.46 0 0 0 7.79 10.88c.57.1.78-.25.78-.55l-.02-2.15c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.7.08-.69.08-.69 1.15.08 1.75 1.19 1.75 1.19 1.02 1.75 2.67 1.24 3.32.95.1-.74.4-1.24.73-1.53-2.53-.29-5.2-1.28-5.2-5.67 0-1.25.44-2.28 1.17-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.14 1.17a10.6 10.6 0 0 1 5.7 0C17.03 5.25 18 5.56 18 5.56c.63 1.58.24 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.67 5.37-5.22 5.66.41.35.78 1.05.78 2.12l-.01 3.14c0 .3.2.66.79.55a11.47 11.47 0 0 0 7.77-10.88C23.4 5.94 18.29.8 12 .8Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="rss" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4"/></symbol>
+</svg>
+
+  <a class="skip" href="#main"><span class="localized" lang="zh-CN">跳到正文</span><span class="localized" lang="en">Skip to content</span></a>
+  <header class="site-header">
+    <div class="wrap relative">
+      <a href="/journal/" class="brand flex items-center gap-3" aria-label="m310ct 首页" data-en-label="m310ct home">
+        <svg class="w-7 h-6" aria-hidden="true"><use href="#terminal"/></svg>m310ct
+      </a>
+      <nav id="nav" class="flex items-center" aria-label="主导航" data-en-label="Main navigation">
+        
+        <a href="/journal/" ><span class="localized" lang="zh-CN">首页</span><span class="localized" lang="en">Home</span></a>
+        
+        <a href="/journal/archives/" ><span class="localized" lang="zh-CN">归档</span><span class="localized" lang="en">Archives</span></a>
+        
+        <a href="/journal/tags/" ><span class="localized" lang="zh-CN">标签</span><span class="localized" lang="en">Tags</span></a>
+        
+        <a href="/journal/about/" ><span class="localized" lang="zh-CN">关于</span><span class="localized" lang="en">About</span></a>
+        
+      </nav>
+      <div class="tools flex items-center">
+        <button id="open-search" title="搜索文章 (/)" data-en-title="Search posts (/)" aria-label="搜索文章" data-en-label="Search posts" aria-haspopup="dialog"><svg class="icon"><use href="#search"/></svg></button>
+        <button id="language" type="button" title="Switch to English" aria-label="Switch to English" data-en-title="切换到中文" data-en-label="切换到中文">
+          <span lang="en">EN</span><span lang="zh-CN">中文</span>
+        </button>
+        <button id="theme" aria-label="切换主题">
+          <svg class="icon light-icon"><use href="#sun"/></svg><svg class="icon dark-icon"><use href="#moon"/></svg>
+        </button>
+        <button id="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="导航菜单" data-en-label="Navigation menu">
+          <svg class="icon"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <script>
+    // Allow a switch as soon as the header is visible, even on slow connections.
+    document.getElementById('language').addEventListener('click', () => {
+      const language = document.documentElement.lang === 'en' ? 'zh-CN' : 'en'
+      setPageLanguage(language)
+      try { localStorage.setItem('ui-language', language) } catch {}
+      document.dispatchEvent(new Event('ui-language-change'))
+    })
+  </script>
+  <main id="main" class="wrap flex-1">
+    
+<template class="edition"><article class="inner reading" lang="en" data-version="en" data-description="Hello, world.">
+  <header class="post-heading">
+    <h1>Test post</h1>
+    <div class="flex items-center gap-x-5 gap-y-2 flex-wrap mt-4">
+      <time class="date" datetime="2026-12-20"><svg class="icon"><use href="#calendar"/></svg>2026-12-20</time>
+      
+
+      <span class="edition-info" translate="no">
+        <span class="original-language"><span class="localized" lang="zh-CN">译自中文</span><span class="localized" lang="en">Translated from Chinese</span></span>
+        
+        <span class="version-switch">
+          
+          <a href="?read=zh" hreflang="zh-CN"><span class="localized" lang="zh-CN">查看原文</span><span class="localized" lang="en">Show original</span></a>
+          
+          
+          
+          
+        </span>
+        
+      </span>
+    </div>
+  </header>
+  
+  <div class="prose"><p>Hello, world.</p>
+</div>
+  <nav class="post-nav flex justify-between gap-8" aria-label="相邻文章" data-en-label="Post navigation">
+    
+    
+    <a href="/journal/"><span><span class="localized" lang="zh-CN">返回首页</span><span class="localized" lang="en">Back to home</span></span></a>
+  </nav>
+</article>
+</template>
+
+<article class="inner reading" lang="zh-CN" data-version="zh-CN" data-description="你好，世界。">
+  <header class="post-heading">
+    <h1>测试文章</h1>
+    <div class="flex items-center gap-x-5 gap-y-2 flex-wrap mt-4">
+      <time class="date" datetime="2026-12-20"><svg class="icon"><use href="#calendar"/></svg>2026-12-20</time>
+      
+
+      <span class="edition-info" translate="no">
+        <span class="original-language"><span class="localized" lang="zh-CN">中文原文</span><span class="localized" lang="en">Original in Chinese</span></span>
+        
+        <span class="version-switch">
+          
+          
+          
+          <a href="?read=en" hreflang="en" lang="en">English</a>
+          
+          
+        </span>
+        
+      </span>
+    </div>
+  </header>
+  
+  <div class="prose"><p>你好，世界。</p>
+</div>
+  <nav class="post-nav flex justify-between gap-8" aria-label="相邻文章" data-en-label="Post navigation">
+    
+    
+    <a href="/journal/"><span><span class="localized" lang="zh-CN">返回首页</span><span class="localized" lang="en">Back to home</span></span></a>
+  </nav>
+</article>
+
+
+<script>
+  (() => {
+    const main = document.getElementById('main')
+    const versions = new Map(pageNodes('article[data-version]').map(node => [node.lang, node]))
+    const description = document.querySelector('meta[name="description"]')
+
+    // Pair paragraphs, equations and code blocks within each section. A change
+    // in one section must not shift the matches in the rest of the article.
+    function landmarks(article) {
+      const blocks = new Map()
+      const counts = new Map()
+      let section = ''
+      for (const node of article.querySelectorAll('.prose > :not(.endnotes), .endnotes > h2, .endnotes > ol > li')) {
+        if (node.id) {
+          section = node.id
+          counts.clear()
+          blocks.set(section, node)
+        } else {
+          const kind = node.tagName
+          const index = counts.get(kind) || 0
+          blocks.set(section + '/' + kind + index, node)
+          counts.set(kind, index + 1)
+        }
+      }
+      return blocks
+    }
+
+    function readingPosition(current) {
+      const limit = () => document.documentElement.scrollHeight - innerHeight
+      if (scrollY <= 1) return
+      if (limit() - scrollY <= 1) return () => scrollTo({ top: limit(), behavior: 'instant' })
+      if (current.querySelector('.prose').getBoundingClientRect().top > 100) return
+
+      // Use what is actually on screen. The URL can still point to a section
+      // the reader left several pages ago.
+      const progress = scrollY / limit()
+      const source = Array.from(landmarks(current), ([key, node]) => [key, node.getBoundingClientRect()])
+      return next => {
+        const target = landmarks(next)
+        let above
+        for (const [key, rect] of source) {
+          const match = target.get(key)
+          if (!match) continue
+          // Ignore a sliver of the preceding line at a rounded scroll offset.
+          if (rect.bottom <= 2) {
+            above = { top: rect.top, match }
+            continue
+          }
+          const other = match.getBoundingClientRect()
+          let delta = other.top - rect.top
+          if (rect.top < 0 && rect.height) {
+            // Keep the same fraction of a long paragraph above the viewport.
+            delta = other.top - rect.top * other.height / rect.height
+          } else if (above && rect.top > 100) {
+            // Different paragraph counts: interpolate between shared landmarks.
+            const start = above.match.getBoundingClientRect().top
+            delta = start - above.top * (other.top - start) / (rect.top - above.top)
+          }
+          scrollBy({ top: delta, behavior: 'instant' })
+          return
+        }
+        scrollTo({ top: progress * limit(), behavior: 'instant' })
+      }
+    }
+
+    function showVersion(restore) {
+      const language = readingLanguage()
+      document.documentElement.dataset.read = language
+      const current = main.querySelector('article')
+      const next = versions.get(language)
+      if (current === next) return restore?.(next)
+      const spare = next.parentNode
+      current.replaceWith(next)
+      spare.append(current)
+      main.classList.toggle('with-contents', !!next.querySelector('.toc'))
+      document.title = versionTitles.get(language)
+      description.content = next.dataset.description
+      restore?.(next)
+      document.dispatchEvent(new Event('article-change'))
+    }
+
+    function selectVersion(language, restore) {
+      const url = new URL(location.href)
+      if (language) url.searchParams.set('read', language)
+      else url.searchParams.delete('read')
+      const next = versions.get(readingLanguage(url))
+      if (url.hash && !next.parentNode.querySelector('#' + CSS.escape(url.hash.slice(1)))) url.hash = ''
+      if (language) history.pushState(null, '', url)
+      else history.replaceState(history.state, '', url)
+      showVersion(restore)
+    }
+
+    main.addEventListener('click', event => {
+      const link = event.target.closest('.version-switch a')
+      if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      const previous = main.querySelector('article')
+      selectVersion(link.hreflang === 'zh-CN' ? 'zh' : link.hreflang, readingPosition(previous))
+      main.querySelector('.version-switch a[hreflang="' + previous.lang + '"]').focus({ preventScroll: true })
+    })
+    let pendingPosition
+    document.addEventListener('ui-language-changing', () => {
+      pendingPosition = readingPosition(main.querySelector('article'))
+    })
+    document.addEventListener('ui-language-change', () => {
+      selectVersion(null, pendingPosition)
+      pendingPosition = undefined
+    })
+    document.addEventListener('ui-language-restore', () => {
+      showVersion(pendingPosition)
+      pendingPosition = undefined
+    })
+    window.addEventListener('popstate', () => showVersion())
+    showVersion()
+    document.documentElement.classList.remove('selecting-version')
+  })()
+</script>
+
+
+  </main>
+  <footer class="wrap flex items-center justify-between flex-wrap gap-4">
+    <span>© 2026 m310ct</span>
+    <div class="flex gap-5">
+      <a href="https://github.com/m310ct">GitHub</a>
+      <a href="/journal/rss.xml">RSS</a>
+      <a href="#top"><span class="localized" lang="zh-CN">回到顶部</span><span class="localized" lang="en">Back to top</span></a>
+    </div>
+  </footer>
+  <dialog id="search-panel" aria-label="站内搜索" data-en-label="Site search">
+    <div class="search-field flex items-center gap-3">
+      <svg class="icon"><use href="#search"/></svg>
+      <input type="search" autofocus autocomplete="off" spellcheck="false" class="flex-1 min-w-0" placeholder="搜索标题、标签和正文…" data-en-placeholder="Search titles, tags and text…" aria-label="搜索关键词" data-en-label="Search query">
+      <button aria-label="关闭搜索" data-en-label="Close search"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <p role="status"></p>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>
