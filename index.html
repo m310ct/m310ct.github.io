@@ -152,12 +152,14 @@
 </div>
 
   </div>
-  <svg class="desk" viewBox="0 0 188 122" fill="none" shape-rendering="crispEdges" role="img" aria-label="一台老电脑、咖啡和一只黑猫" data-en-label="A vintage computer, a cup of coffee and a black cat" xmlns="http://www.w3.org/2000/svg">
+  <svg class="desk" viewBox="0 0 188 122" fill="none" shape-rendering="crispEdges" role="img" aria-label="一台老电脑、一杯咖啡和一只白底棕斑的侏儒兔" data-en-label="A vintage computer, a cup of coffee and a white dwarf rabbit with brown patches" xmlns="http://www.w3.org/2000/svg">
   <style>
     svg:root { --accent: #299c73; --art-line: #639684; --shadow: #072d2438; }
     @media (prefers-reduced-motion: no-preference) {
-      .desk .eyes { animation: desk-blink 7s steps(1,end) infinite; }
-      @keyframes desk-blink { 96% { transform: translateY(52px) scaleY(.25); } 98% { transform: none; } }
+      .desk .rabbit-eyes { animation: desk-blink 7s steps(1,end) infinite; }
+      @keyframes desk-blink { 96% { opacity: 0; } 98% { opacity: 1; } }
+      .desk .rabbit-nose { animation: desk-sniff 4.8s steps(1,end) infinite; }
+      @keyframes desk-sniff { 62%, 69% { transform: translateY(-1px); } 65%, 72% { transform: none; } }
       .desk .steam { animation: desk-steam 3.6s ease-in-out infinite alternate; }
       @keyframes desk-steam { to { opacity: .35; transform: translateY(-3px); } }
     }
@@ -187,11 +189,11 @@
     <use href="#spark" x="25" y="40"/>
     <use href="#spark" x="156" y="26"/>
     <use href="#tiny" x="33" y="15"/>
-    <use href="#tiny" x="174" y="53"/>
-    <path d="M12 57h1v1h-1zM141 7h2v2h-2zM164 39h1v1h-1zM7 36h1v1H7zM167 67h2v2h-2zM54 4h1v1h-1z"/>
+    <use href="#tiny" x="178" y="52"/>
+    <path d="M12 57h1v1h-1zM141 7h2v2h-2zM164 39h1v1h-1zM7 36h1v1H7zM181 69h2v2h-2zM54 4h1v1h-1z"/>
   </g>
   <g fill="var(--art-line)">
-    <use href="#tiny" x="148" y="43"/>
+    <use href="#tiny" x="152" y="42"/>
     <use href="#tiny" x="11" y="22"/>
     <path d="M4 95h11v1H4zM25 95h145v1H25zM172 95h14v1h-14zM7 99h13v1H7zM22 99h3v1h-3zM153 100h19v1h-19zM145 104h9v1h-9zM27 110h10v1H27zM118 110h7v1h-7z"/>
   </g>
@@ -252,15 +254,51 @@
   <path fill="#224039" d="M17 77h12v2H17zM20 83h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
   <path class="steam" fill="#749789" d="M18 72v-4h-2v-4h2v-3h2v4h-2v2h2v5zM25 71v-3h-2v-4h2v-3h2v4h-2v2h2v4z"/>
 
-  <!-- Little black cat -->
-  <path fill="#091d1a" stroke="#091d1a" stroke-width="2" d="M138 73h-2v-3h-1V56h2v1h2v2h2v2h8v-2h2v-2h2v-1h2v14h-1v4h-2v2h3v2h2v3h2v4h1v5h4v-2h3v-3h2v-5h3v-2h5v2h1v3h-5v5h-2v3h-3v2h-4v2h-31v-3h2v-8h2v-4h2v-4h-1z"/>
-  <path fill="#487568" d="M136 57h1v2h2v2h2v1h9v-2h2v-2h2v13h-2v3h-2v3h4v2h2v2h1v4h2v6h6v-2h3v-3h2v-5h2v-2h5v2h-3v2h-2v5h-2v3h-3v2h-5v1h-28v-2h2v-8h2v-4h2v-5h-2v-3h-2z"/>
-  <path fill="#122d2c" d="M137 60h1v2h3v1h9v-1h2v-2h2v11h-2v2h-2v3h2v2h3v3h2v4h1v8h-21v-9h2v-4h1v-5h-2v-4h-1z"/>
-  <path fill="#0a1e20" d="M138 66h14v4h-1v3h-2v4h3v4h2v5h2v7h-9v-1h3v-2h-2v-3h-4v5h-4V80h1v-5h-1v-2h-2z"/>
-  <path fill="#77aa91" d="M136 57h2v2h-1v7h-1zM141 61h8v1h-8zM153 57h1v4h-1zM137 84h1v6h-1zM139 76h2v4h-2zM170 81h2v3h-2z"/>
-  <path fill="#396559" d="M143 83h1v6h-1zM140 90h1v3h-1zM147 86h1v6h-1zM148 85h2v1h-2zM150 84h4v1h-4zM139 63h1v2h-1zM151 63h1v2h-1z"/>
-  <path fill="#c1e8c5" d="M144 72h2v1h-2zM135 92h3v2h-4v-1h1zM142 92h3v2h-4v-1h1z"/>
-  <path class="eyes" fill="#8dffc0" d="M139 68h3v3h-3zM148 68h3v3h-3z"/>
+  <!-- Dwarf rabbit: tucked hind foot, cream coat and broken cocoa markings -->
+  <g class="rabbit" transform="translate(140 47)">
+    <path fill="var(--shadow)" d="M0 46H39V48H35V49H4V48H0Z"/>
+    <path fill="#112a26" d="M4 0H7V1H8V2H9V3H10V4H11V6H12V8H13V7H16V8H18V9H19V7H20V6H21V5H23V4H25V3H27V2H30V3H31V8H30V10H29V12H28V13H27V14H26V15H25V16H28V17H30V18H31V19H32V20H33V22H34V23H35V25H36V27H37V30H38V36H37V39H36V41H35V42H34V43H33V44H31V45H28V46H25V47H18V48H16V49H10V48H5V47H3V44H4V43H5V40H4V39H3V37H2V35H1V32H0V26H1V23H2V21H3V20H4V18H5V14H6V12H5V10H4V8H3V6H2V3H3V1H4Z"/>
+
+    <!-- Round flank and feet -->
+    <path fill="#86ac9b" d="M19 17H28V18H30V19H31V20H32V21H33V23H34V24H35V26H36V28H37V36H36V39H35V41H34V42H33V43H31V44H28V45H25V46H17V47H16V48H10V47H5V46H4V44H5V43H6V40H5V39H4V37H3V35H2V32H1V26H2V23H3V21H5V19H19Z"/>
+    <path fill="#c1d5bf" d="M21 17H27V18H30V19H31V20H32V22H33V23H34V25H35V27H36V35H35V38H34V39H33V40H32V41H30V42H28V43H25V42H23V41H22V38H23V36H24V34H22V36H21V38H20V40H18V42H17V44H16V46H14V47H10V46H9V45H7V46H5V43H6V39H5V37H4V36H3V33H2V27H21Z"/>
+    <path fill="#e6edda" d="M21 17H27V18H29V19H31V21H32V23H33V25H34V28H35V34H34V36H33V38H31V39H29V40H25V39H24V37H25V35H26V32H25V33H23V35H22V36H21V38H19V40H18V42H16V44H15V46H11V44H12V39H13V38H17V36H19V34H20V32H22V30H24V27H21Z"/>
+    <path fill="#fcf5df" d="M23 17H27V18H29V19H30V20H31V22H32V24H30V23H28V22H25V20H23Z"/>
+    <path fill="#e7efdb" d="M2 23H5V22H7V29H9V32H12V33H18V32H20V34H18V36H16V37H13V36H9V35H6V34H4V32H2V31H1V26H2Z"/>
+    <path fill="#577e71" d="M4 37H6V38H8V39H10V37H11V39H12V43H11V45H10V47H9V45H10V40H7V39H5V38H4ZM16 46H17V44H18V43H19V41H20V40H21V43H23V44H20V45H18V46H17V47H16Z"/>
+    <path fill="#faf4df" d="M4 44H5V43H7V42H10V44H9V45H8V46H5V45H4ZM10 45H11V43H13V42H16V44H15V46H14V47H10ZM18 44H19V43H23V44H25V45H23V46H18Z"/>
+    <path fill="#93ae99" d="M6 45H7V47H6ZM12 46H13V48H12ZM20 45H21V46H20ZM22 45H23V46H22Z"/>
+    <path fill="#a98970" d="M25 18H28V19H29V20H26V19H25ZM31 32H33V34H32V35H30V33H31ZM28 36H29V37H28Z"/>
+
+    <!-- Ears, tilted away from the white blaze -->
+    <path fill="#664e43" d="M4 2H7V3H9V5H10V7H11V9H13V13H7V11H6V9H5V7H4V5H3V3H4ZM18 10H20V8H21V7H22V6H24V5H26V4H28V3H30V8H29V10H28V12H27V13H26V14H25V15H24V16H21V13H18Z"/>
+    <path fill="#a5896f" d="M4 1H7V2H8V3H9V4H10V6H11V8H12V10H10V8H9V7H8V5H6V3H4ZM18 10H20V7H21V6H23V5H25V4H27V3H30V5H27V6H25V7H23V9H21V12H19Z"/>
+    <path fill="#c88e7d" d="M4 4H5V5H6V6H7V8H8V11H6V10H5V8H4ZM23 10H24V9H25V8H26V7H28V6H29V9H28V11H27V12H26V13H25V14H24V15H23Z"/>
+    <path fill="#f3c2a3" d="M3 3H4V6H3ZM4 6H5V8H4ZM5 8H6V9H5ZM24 12H25V11H26V10H27V9H28V8H29V10H28V11H27V12H26V13H25V14H24Z"/>
+    <path fill="#c7cbab" d="M4 1H6V2H5V3H4ZM6 2H7V3H6ZM23 5H25V6H23ZM25 4H27V5H25ZM27 3H29V4H27Z"/>
+
+    <!-- White cheeks and the fine line of spots between the ears -->
+    <path fill="#99b7a1" d="M5 19H22V17H24V20H25V23H26V29H24V31H21V33H18V34H10V33H7V32H5V30H3V27H2V22H4V20H5Z"/>
+    <path fill="#d9e4cf" d="M6 14H7V12H9V11H11V10H13V9H14V8H16V9H18V10H19V11H21V12H22V14H23V17H24V22H25V27H24V29H22V30H19V31H16V32H10V31H7V30H5V29H4V27H3V23H4V21H5V20H6Z"/>
+    <path fill="#fcf6e2" d="M5 19H6V14H7V13H9V12H11V11H12V10H14V8H16V9H17V10H19V12H20V13H22V16H20V20H18V22H19V24H14V22H10V23H7V25H4V26H3V23H4V21H5Z"/>
+    <path fill="#9b7b64" d="M6 14H7V12H9V11H12V10H14V12H11V13H8V14ZM15 11H16V10H17V11H19V12H21V13H18V12H15ZM16 14H17V15H16ZM14 13H15V14H14Z"/>
+
+    <!-- Broken eye patches and butterfly-shaped muzzle -->
+    <path fill="#b19779" d="M5 16H7V15H8V16H9V17H10V20H9V22H7V23H6V24H4V21H5ZM17 17H18V16H19V15H20V14H22V15H23V18H24V21H25V24H24V23H22V25H20V24H19V23H18V22H17Z"/>
+    <path fill="#896a57" d="M5 17H6V16H7V17H8V18H9V21H7V22H5V23H4V21H5ZM17 18H18V17H19V16H21V15H22V18H21V19H23V22H22V23H19V22H18V20H17Z"/>
+    <path fill="#b09376" d="M4 26H5V25H7V24H9V23H11V22H15V23H16V24H18V25H20V26H21V29H19V30H15V29H11V30H7V29H5V28H4Z"/>
+    <path fill="#866552" d="M5 26H7V25H9V24H11V23H15V24H17V25H19V26H20V29H17V28H16V27H10V28H8V29H6V28H5Z"/>
+    <path fill="#61483c" d="M10 24H12V23H14V24H15V25H16V26H10ZM6 20H9V21H6ZM18 20H21V21H18Z"/>
+    <path fill="#583f37" d="M12 27H13V29H15V30H13V29H12V30H10V29H12Z"/>
+    <g class="rabbit-nose">
+      <path fill="#523c35" d="M10 26H15V27H14V28H11V27H10Z"/>
+      <path fill="#edaa90" d="M11 26H14V27H13V28H12V27H11Z"/>
+    </g>
+    <g class="rabbit-eyes">
+      <path fill="#111c19" d="M6 18H8V19H9V21H8V22H6ZM18 19H19V18H21V21H20V22H18Z"/>
+      <path fill="#fffcec" d="M6 19H7V20H6ZM19 19H20V20H19Z"/>
+    </g>
+  </g>
 </svg>
 
 </section>
