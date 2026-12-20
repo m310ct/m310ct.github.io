@@ -1,19 +1,7 @@
 <svg class="desk" viewBox="0 0 188 122" fill="none" shape-rendering="crispEdges" role="img" aria-label="老电脑、咖啡和一只碎斑侏儒兔。白天戴月桂冠，夜晚戴黑客帽。" data-en-label="A vintage computer, coffee and a spotted dwarf rabbit with a laurel wreath by day and a black hacker hat by night." xmlns="http://www.w3.org/2000/svg">
   <style>
     svg:root { --accent: #299c73; --art-line: #639684; --shadow: #072d2438; }
-    /* Inline follows the blog. Opened on its own, the SVG follows the device. */
-    .desk .rabbit-day { display: none; }
-    html[data-theme="light"] .desk .rabbit-day { display: inline; }
-    html[data-theme="light"] .desk .rabbit-night { display: none; }
-    @media (prefers-color-scheme: light) {
-      svg.desk:root .rabbit-day { display: inline; }
-      svg.desk:root .rabbit-night { display: none; }
-    }
     @media (prefers-reduced-motion: no-preference) {
-      .desk .rabbit-eyes { animation: desk-blink 7s steps(1,end) infinite; }
-      @keyframes desk-blink { 96% { opacity: 0; } 98% { opacity: 1; } }
-      .desk .rabbit-nose { animation: desk-sniff 4.8s steps(1,end) infinite; }
-      @keyframes desk-sniff { 62%, 69% { transform: translateY(-1px); } 65%, 72% { transform: none; } }
       .desk .steam { animation: desk-steam 3.6s ease-in-out infinite alternate; }
       @keyframes desk-steam { to { opacity: .35; transform: translateY(-3px); } }
     }
@@ -36,14 +24,6 @@
     </radialGradient>
     <path id="spark" d="M-1 -5h2v3h1v1h3v2H2v1H1v3H-1V2H-2V1H-5V-1H-2V-2H-1z"/>
     <path id="tiny" d="M0 -2h1v2h2v1H1v2H0V1h-2V0h2z"/>
-    <!-- Terminal mark on the hat and a pair of gold laurel sprigs. -->
-    <path id="rabbit-prompt" d="M0 0h2v1h1v1h1v1H3v1H2v1H0V4h1V3h1V2H1V1H0ZM5 4h4v1H5Z"/>
-    <g id="laurel-sprig">
-      <path fill="#5d411b" d="M3 17H2V15H1V10H3V7H5V5H7V4H9V3H10V2H13V6H12V7H13V10H10V11H9V13H7V14H6V15H5V17Z"/>
-      <path fill="#c98329" d="M2 11H3V13H4V16H3V15H2ZM4 13H5V12H6V11H9V12H8V13H6V14H4ZM3 8H4V7H6V10H5V12H4V11H3ZM6 10H7V9H9V8H12V9H10V10H8V11H6ZM6 6H7V5H9V7H8V8H7V9H6ZM9 5H10V4H11V3H12V5H11V6H9Z"/>
-      <path fill="#f9c545" d="M2 11H3V14H2ZM5 12H6V11H8V12H7V13H5ZM3 8H4V7H5V10H4V9H3ZM7 9H8V8H10V7H12V8H11V9H9V10H7ZM6 6H7V5H8V7H7V8H6ZM9 4H10V3H12V4H11V5H9Z"/>
-      <path fill="#fff09a" d="M2 11H3V12H2ZM6 11H7V12H6ZM4 7H5V8H4ZM8 8H10V9H8ZM6 6H7V7H6ZM10 3H12V4H10Z"/>
-    </g>
   </defs>
 
   <!-- Phosphor flecks, reflection and contact shadows -->
@@ -116,8 +96,35 @@
   <path fill="#224039" d="M17 77h12v2H17zM20 83h2v1h1v-1h2v3h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
   <path class="steam" fill="#749789" d="M18 72v-4h-2v-4h2v-3h2v4h-2v2h2v5zM25 71v-3h-2v-4h2v-3h2v4h-2v2h2v4z"/>
 
+  <g transform="translate(140 47)">
+      <style>
+    /* Inline follows the blog. Opened on its own, the SVG follows the device. */
+    .rabbit .rabbit-day { display: none; }
+    html[data-theme="light"] .rabbit .rabbit-day { display: inline; }
+    html[data-theme="light"] .rabbit .rabbit-night { display: none; }
+    @media (prefers-color-scheme: light) {
+      svg:root .rabbit-day { display: inline; }
+      svg:root .rabbit-night { display: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .rabbit .rabbit-eyes { animation: rabbit-blink 7s steps(1,end) infinite; }
+      @keyframes rabbit-blink { 96% { opacity: 0; } 98% { opacity: 1; } }
+      .rabbit .rabbit-nose { animation: rabbit-sniff 4.8s steps(1,end) infinite; }
+      @keyframes rabbit-sniff { 62%, 69% { transform: translateY(-1px); } 65%, 72% { transform: none; } }
+    }
+  </style>
+  <defs>
+    <!-- Terminal mark on the hat and a pair of gold laurel sprigs. -->
+    <path id="rabbit-prompt" d="M0 0h2v1h1v1h1v1H3v1H2v1H0V4h1V3h1V2H1V1H0ZM5 4h4v1H5Z"/>
+    <g id="laurel-sprig">
+      <path fill="#5d411b" d="M3 17H2V15H1V10H3V7H5V5H7V4H9V3H10V2H13V6H12V7H13V10H10V11H9V13H7V14H6V15H5V17Z"/>
+      <path fill="#c98329" d="M2 11H3V13H4V16H3V15H2ZM4 13H5V12H6V11H9V12H8V13H6V14H4ZM3 8H4V7H6V10H5V12H4V11H3ZM6 10H7V9H9V8H12V9H10V10H8V11H6ZM6 6H7V5H9V7H8V8H7V9H6ZM9 5H10V4H11V3H12V5H11V6H9Z"/>
+      <path fill="#f9c545" d="M2 11H3V14H2ZM5 12H6V11H8V12H7V13H5ZM3 8H4V7H5V10H4V9H3ZM7 9H8V8H10V7H12V8H11V9H9V10H7ZM6 6H7V5H8V7H7V8H6ZM9 4H10V3H12V4H11V5H9Z"/>
+      <path fill="#fff09a" d="M2 11H3V12H2ZM6 11H7V12H6ZM4 7H5V8H4ZM8 8H10V9H8ZM6 6H7V7H6ZM10 3H12V4H10Z"/>
+    </g>
+  </defs>
   <!-- Dwarf rabbit: tucked hind foot, cream coat and broken cocoa markings -->
-  <g class="rabbit" transform="translate(140 47)">
+  <g class="rabbit">
     <path fill="var(--shadow)" d="M0 46H39V48H35V49H4V48H0Z"/>
     <path fill="#112a26" d="M6 12H8V10H11V9H13V7H16V8H18V9H20V10H22V12H24V15H25V16H28V17H30V18H31V19H32V20H33V22H34V23H35V25H36V27H37V30H38V36H37V39H36V41H35V42H34V43H33V44H31V45H28V46H25V47H18V48H16V49H10V48H5V47H3V44H4V43H5V40H4V39H3V37H2V35H1V32H0V26H1V23H2V21H3V20H4V18H5V14H6Z"/>
 
@@ -197,5 +204,7 @@
     <path fill="#bd7527" d="M20 29H21V30H22V31H23V32H22V33H21V34H20V33H19V32H18V31H19V30H20Z"/>
     <path fill="#ffc656" d="M20 29H21V30H22V32H21V33H20V32H18V31H19V30H20Z"/>
     <path fill="#fff1a3" d="M20 29H21V31H20V32H19V30H20Z"/>
+  </g>
+
   </g>
 </svg>

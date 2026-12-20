@@ -492,6 +492,17 @@ video {
 [hidden]:where(:not([hidden="until-found"])) {
   display: none;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
 .visible {
   visibility: visible;
 }
@@ -508,15 +519,14 @@ video {
   margin-top: 2.5rem;
   margin-bottom: 2.5rem;
 }
-.my-6 {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-}
 .ml-auto {
   margin-left: auto;
 }
 .mt-4 {
   margin-top: 1rem;
+}
+.inline {
+  display: inline;
 }
 .flex {
   display: flex;
@@ -597,6 +607,12 @@ video {
 }
 .filter {
   filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 @font-face {
@@ -714,6 +730,36 @@ html[lang="en"] #language { font: inherit; font-size: .875rem; font-weight: 500;
 .socials { color: var(--dim); gap: 1.1rem; }
 .socials .icon { width: 1.25rem; height: 1.25rem; }
 .desk { width: 32%; margin: 0 1.4% 0 3%; overflow: visible; }
+
+/* The rabbit sits on the last 4. The scene uses a 210-unit pixel grid. */
+#main:has(.lost) { display: grid; place-items: center; }
+.lost { width: min(100%, 26.25rem); padding-block: 4rem 1.5rem; text-align: center; }
+.lost-stage { container-type: inline-size; --digit: var(--accent); }
+[data-theme="light"] .lost-stage { --digit: #52cea0; }
+.lost-ask {
+  position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  margin: 0 0 -2% 8%; width: 83%; color: var(--art-line);
+}
+.lost-bubble { position: relative; width: 71%; }
+#sequence {
+  position: absolute; inset: 0 6% 0 0; display: flex; align-items: center; justify-content: center;
+  color: var(--text); white-space: pre; font: 5.5cqi/1 var(--pixel);
+}
+#answer { color: var(--accent); }
+.lost-rabbit { width: 25.8%; overflow: visible; }
+.lost-number { display: block; }
+.lost-number:hover, .lost-number:focus-visible { --digit: #91f7c7; }
+[data-theme="light"] .lost-number:is(:hover, :focus-visible) { --digit: #66e5b0; }
+.lost h1:not(.sr-only), .lost-hint {
+  display: flex; align-items: center; justify-content: center; gap: .4rem;
+  font-size: 1.1rem; color: var(--body); padding-block: 1.75rem .65rem;
+}
+.lost-hint .icon { width: 1rem; transform: rotate(-45deg); color: var(--accent); }
+.lost-number:is(:hover, :focus-visible) .lost-hint { color: var(--accent); }
+.lost-home { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--accent); }
+.lost-home .icon { transform: rotate(180deg); width: 1.15rem; }
+.lost-home:hover span { text-decoration: underline; text-underline-offset: .3em; }
+
 #intro:not([hidden]) {
   position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
   background: var(--bg); font: clamp(2.6rem, 10vw, 5rem)/1 var(--pixel);
