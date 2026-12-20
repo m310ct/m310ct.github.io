@@ -72,7 +72,8 @@ function updateCategories() {
   if (!filters.length) return
   let value
   try { value = decodeURIComponent(location.hash.slice(1)) } catch { value = '' }
-  const current = [...filters].find(button => button.dataset.category === value) || filters[0]
+  const current = [...filters].find(button => button.dataset.category === value) ||
+    [...filters].find(button => button.dataset.names && JSON.parse(button.dataset.names).some(name => name.toLowerCase() === value.toLowerCase())) || filters[0]
   filters.forEach(button => button.setAttribute('aria-pressed', String(button === current)))
   document.querySelectorAll('.entry').forEach(entry => {
     entry.hidden = !!current.dataset.category && entry.dataset.category !== current.dataset.category
@@ -117,6 +118,7 @@ window.addEventListener('blur', hideHeader)
 window.addEventListener('pagehide', hideHeader)
 
 let index
+let indexLoadedAt = 0
 function renderResults() {
   if (!index) return
   const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -159,21 +161,25 @@ async function openSearch() {
   search.showModal()
   input.focus()
   input.select()
-  if (!index) {
+  if (!index || Date.now() - indexLoadedAt > 60000) {
     statusText.textContent = text('正在读取文章…', 'Loading posts…')
     try {
-      const response = await fetch(searchURL)
+      const response = await fetch(searchURL, { cache: 'no-cache' })
       if (!response.ok) throw Error()
       const posts = await response.json()
       index = posts.map(post => {
+        const terms = (post.keywords || [post.category, ...post.tags]).map(name => '#' + name)
         for (const version of [post, ...post.translations]) {
-          version.text = [version.title, post.category, ...post.tags, version.description, version.body].join(' ').toLowerCase()
+          version.text = [version.title, ...terms, version.description, version.body].join(' ').toLowerCase()
         }
         return post
       })
+      indexLoadedAt = Date.now()
     } catch {
-      statusText.textContent = text('暂时无法读取文章，请关闭搜索后重试。', 'Could not load posts. Close search and try again.')
-      return
+      if (!index) {
+        statusText.textContent = text('暂时无法读取文章，请关闭搜索后重试。', 'Could not load posts. Close search and try again.')
+        return
+      }
     }
   }
   renderResults()

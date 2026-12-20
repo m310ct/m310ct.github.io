@@ -104,14 +104,14 @@
   <nav class="cloud flex flex-wrap gap-3" aria-label="标签筛选" data-en-label="Filter by tag">
     <a href="#" data-tag=""><span class="localized" lang="zh-CN">全部</span><span class="localized" lang="en">All</span> <span>2</span></a>
     
-    <a href="#%E6%95%B0%E5%AD%A6" data-tag="数学">#数学 <span>1</span></a>
+    <a href="#mathematics" data-tag="mathematics" data-names="[&#34;mathematics&#34;,&#34;数学&#34;,&#34;Mathematics&#34;,&#34;Math&#34;]">#<span class="localized" lang="zh-CN">数学</span><span class="localized" lang="en">Mathematics</span> <span>1</span></a>
     
-    <a href="#%E5%93%B2%E5%AD%A6" data-tag="哲学">#哲学 <span>1</span></a>
+    <a href="#philosophy" data-tag="philosophy" data-names="[&#34;philosophy&#34;,&#34;哲学&#34;,&#34;Philosophy&#34;]">#<span class="localized" lang="zh-CN">哲学</span><span class="localized" lang="en">Philosophy</span> <span>1</span></a>
     
   </nav>
   <ul class="archive-list">
   
-  <li data-tags="[&#34;数学&#34;,&#34;哲学&#34;]">
+  <li data-tags="[&#34;mathematics&#34;,&#34;philosophy&#34;]">
     <a href="/journal/posts/next-number/"><time datetime="2026-12-20">2026-12-20</time><span>2、4、6、8，下一项一定是 10 吗？</span></a>
   </li>
   
@@ -131,7 +131,8 @@
     function updateTags() {
       let value = ''
       try { value = decodeURIComponent(location.hash.slice(1)) } catch {}
-      const current = links.find(link => link.dataset.tag === value) || links[0]
+      const current = links.find(link => link.dataset.tag === value) ||
+        links.find(link => link.dataset.names && JSON.parse(link.dataset.names).some(name => name.toLowerCase() === value.toLowerCase())) || links[0]
       for (const link of links) {
         if (link === current) link.setAttribute('aria-current', 'true')
         else link.removeAttribute('aria-current')
