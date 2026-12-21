@@ -105,11 +105,10 @@ function renderResults() {
   const matches = []
   for (const post of index) {
     const preferred = post.translations.find(version => version.lang === root.lang) || post
-    const match = [preferred, post, ...post.translations].find(version =>
+    const match = [post, ...post.translations].some(version =>
       terms.every(term => version.text.includes(term)))
     if (!match) continue
-    const url = match === preferred ? post.url : post.url + '?read=' + (match.lang === 'zh-CN' ? 'zh' : match.lang)
-    matches.push({ ...match, url })
+    matches.push({ ...preferred, url: post.url })
     if (!terms.length && matches.length === 5) break
   }
   results.replaceChildren()

@@ -39,20 +39,17 @@
     
     const versionTitles = new Map(JSON.parse(document.querySelector('title').dataset.titles))
     const sourceLang = versionTitles.keys().next().value
-    function readingLanguage(url = new URL(location.href)) {
-      const requested = url.searchParams.get('read')?.toLowerCase()
-      const selected = [...versionTitles.keys()].find(lang => lang.toLowerCase() === (requested === 'zh' ? 'zh-cn' : requested))
+    function readingLanguage() {
       const preferred = document.documentElement.lang
-      return selected || (versionTitles.has(preferred) ? preferred : sourceLang)
+      return versionTitles.has(preferred) ? preferred : sourceLang
     }
     const firstVersion = readingLanguage()
-    document.documentElement.dataset.read = firstVersion
     document.title = versionTitles.get(firstVersion)
     if (firstVersion !== sourceLang) document.documentElement.classList.add('selecting-version')
     
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   </script>
-  <link rel="stylesheet" href="/journal/assets/site.css?v=ec501925372d">
+  <link rel="stylesheet" href="/journal/assets/site.css?v=00baa885a2d0">
   <link rel="stylesheet" href="/journal/assets/katex/katex.min.css">
   <script defer src="/journal/assets/site.js"></script>
   <script type="module" src="/journal/assets/contents.js"></script>
@@ -135,14 +132,9 @@
       <span class="edition-info" translate="no">
         <span class="original-language" data-machine="true"><span class="localized" lang="zh-CN">机器翻译自中文</span><span class="localized" lang="en">Machine-translated from Chinese</span></span>
         
-        <span class="version-switch">
-          
-          <a href="?read=zh" hreflang="zh-CN"><span class="localized" lang="zh-CN">查看原文</span><span class="localized" lang="en">Show original</span></a>
-          
-          
-          
-          
-        </span>
+        <button type="button" class="original-toggle" hidden>
+          <span class="localized" lang="zh-CN">查看原文</span><span class="localized" lang="en">Show original</span>
+        </button>
         
       </span>
     </div>
@@ -239,14 +231,9 @@
       <span class="edition-info" translate="no">
         <span class="original-language"><span class="localized" lang="zh-CN">中文原文</span><span class="localized" lang="en">Original in Chinese</span></span>
         
-        <span class="version-switch">
-          
-          
-          
-          <a href="?read=en" hreflang="en" lang="en">English</a>
-          
-          
-        </span>
+        <button type="button" class="original-toggle" hidden>
+          <span class="localized" lang="zh-CN">返回译文</span><span class="localized" lang="en">Back to translation</span>
+        </button>
         
       </span>
     </div>
@@ -390,54 +377,48 @@
       }
     }
 
-    function showVersion(restore) {
-      const language = readingLanguage()
-      document.documentElement.dataset.read = language
+    function showVersion(restore, showOriginal = false) {
+      const preferred = readingLanguage()
       const current = main.querySelector('article')
-      const next = versions.get(language)
+      const next = versions.get(showOriginal ? sourceLang : preferred)
+      next.querySelector('.original-toggle').hidden = preferred === sourceLang
+      // Retire old per-article language links without losing unrelated parameters
+      // or an anchor shared by the two editions.
+      const url = new URL(location.href)
+      if (url.searchParams.has('read')) url.searchParams.delete('read')
+      if (url.hash && current !== next) {
+        const anchor = '#' + CSS.escape(url.hash.slice(1))
+        if (current.querySelector(anchor) && !next.querySelector(anchor)) url.hash = ''
+      }
+      if (url.href !== location.href) history.replaceState(history.state, '', url)
       if (current === next) return restore?.(next)
       const spare = next.parentNode
       current.replaceWith(next)
       spare.append(current)
       main.classList.toggle('with-contents', !!next.querySelector('.toc'))
-      document.title = versionTitles.get(language)
+      document.title = versionTitles.get(next.lang)
       description.content = next.dataset.description
       restore?.(next)
       document.dispatchEvent(new Event('article-change'))
     }
 
-    function selectVersion(language, restore) {
-      const url = new URL(location.href)
-      if (language) url.searchParams.set('read', language)
-      else url.searchParams.delete('read')
-      const next = versions.get(readingLanguage(url))
-      if (url.hash && !next.parentNode.querySelector('#' + CSS.escape(url.hash.slice(1)))) url.hash = ''
-      if (language) history.pushState(null, '', url)
-      else history.replaceState(history.state, '', url)
-      showVersion(restore)
-    }
-
+    // Checking the source is temporary. Only the site header sets a language.
     main.addEventListener('click', event => {
-      const link = event.target.closest('.version-switch a')
-      if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-      event.preventDefault()
+      if (!event.target.closest('.original-toggle')) return
       const previous = main.querySelector('article')
-      selectVersion(link.hreflang === 'zh-CN' ? 'zh' : link.hreflang, readingPosition(previous))
-      main.querySelector('.version-switch a[hreflang="' + previous.lang + '"]').focus({ preventScroll: true })
+      showVersion(readingPosition(previous), previous.lang !== sourceLang)
+      main.querySelector('.original-toggle').focus({ preventScroll: true })
     })
     let pendingPosition
     document.addEventListener('ui-language-changing', () => {
       pendingPosition = readingPosition(main.querySelector('article'))
     })
-    document.addEventListener('ui-language-change', () => {
-      selectVersion(null, pendingPosition)
-      pendingPosition = undefined
-    })
-    document.addEventListener('ui-language-restore', () => {
+    function followSiteLanguage() {
       showVersion(pendingPosition)
       pendingPosition = undefined
-    })
-    window.addEventListener('popstate', () => showVersion())
+    }
+    document.addEventListener('ui-language-change', followSiteLanguage)
+    document.addEventListener('ui-language-restore', followSiteLanguage)
     showVersion()
     document.documentElement.classList.remove('selecting-version')
   })()
