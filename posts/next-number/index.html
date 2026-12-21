@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2、4、6、8，下一项一定是 10 吗？ · m310ct</title>
+  <title data-titles="[[&#34;zh-CN&#34;,&#34;2、4、6、8，下一项一定是 10 吗？ · m310ct&#34;],[&#34;en&#34;,&#34;Is the next number in the sequence 2, 4, 6, 8 definitely going to be 10? · m310ct&#34;]]">2、4、6、8，下一项一定是 10 吗？ · m310ct</title>
   <meta name="description" content="假如我在黑板上写下四个数，你接着写了 10，同桌却写了 34。老师走进来，看了看黑板，问我出题时说了什么。">
   <link rel="icon" href="/journal/assets/favicon.svg?v=rabbit" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="m310ct" href="/journal/rss.xml">
@@ -20,6 +20,9 @@
     const originalTitle = document.title
     function setPageLanguage(language) {
       
+      // The translated byline and footer can wrap differently on narrow screens.
+      if (document.documentElement.lang !== language) document.dispatchEvent(new Event('ui-language-changing'))
+      
       document.documentElement.lang = language
       const title = document.querySelector('title[data-en]')
       if (title) document.title = language === 'en' ? title.dataset.en : originalTitle
@@ -33,6 +36,19 @@
       }
       return nodes
     }
+    
+    const versionTitles = new Map(JSON.parse(document.querySelector('title').dataset.titles))
+    const sourceLang = versionTitles.keys().next().value
+    function readingLanguage(url = new URL(location.href)) {
+      const requested = url.searchParams.get('read')?.toLowerCase()
+      const selected = [...versionTitles.keys()].find(lang => lang.toLowerCase() === (requested === 'zh' ? 'zh-cn' : requested))
+      const preferred = document.documentElement.lang
+      return selected || (versionTitles.has(preferred) ? preferred : sourceLang)
+    }
+    const firstVersion = readingLanguage()
+    document.documentElement.dataset.read = firstVersion
+    document.title = versionTitles.get(firstVersion)
+    if (firstVersion !== sourceLang) document.documentElement.classList.add('selecting-version')
     
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   </script>
@@ -101,7 +117,111 @@
   </script>
   <main id="main" class="wrap flex-1 with-contents">
     
-<article class="inner reading" lang="zh-CN">
+<template class="edition"><article class="inner reading" lang="en" data-version="en" data-description="Imagine I wrote four numbers on the blackboard, and you wrote &#34;10&#34; next to them, while the…">
+  <header class="post-heading">
+    <h1>Is the next number in the sequence 2, 4, 6, 8 definitely going to be 10?</h1>
+    <div class="flex items-center gap-x-5 gap-y-2 flex-wrap mt-4">
+      <time class="date" datetime="2026-12-20"><svg class="icon"><use href="#calendar"/></svg>2026-12-20</time>
+      
+<div class="tag-list flex flex-wrap gap-x-4 gap-y-2">
+  
+  <a href="/journal/tags/#mathematics"><span>#</span><span class="localized" lang="zh-CN">数学</span><span class="localized" lang="en">Mathematics</span></a>
+  
+  <a href="/journal/tags/#philosophy"><span>#</span><span class="localized" lang="zh-CN">哲学</span><span class="localized" lang="en">Philosophy</span></a>
+  
+</div>
+
+
+      <span class="edition-info" translate="no">
+        <span class="original-language" data-machine="true"><span class="localized" lang="zh-CN">机器翻译自中文</span><span class="localized" lang="en">Machine-translated from Chinese</span></span>
+        
+        <span class="version-switch">
+          
+          <a href="?read=zh" hreflang="zh-CN"><span class="localized" lang="zh-CN">查看原文</span><span class="localized" lang="en">Show original</span></a>
+          
+          
+          
+          
+        </span>
+        
+      </span>
+    </div>
+  </header>
+  <details class="toc">
+  <summary>
+    <span class="localized" lang="zh-CN">文章目录</span><span class="localized" lang="en">Contents</span>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <nav aria-label="文章目录" data-en-label="Table of contents">
+    <div class="toc-list">
+      <svg class="toc-track" aria-hidden="true">
+        <clipPath id="toc-reached"><rect width="100%" height="0"/></clipPath>
+        <path class="track"/>
+        <path class="progress" clip-path="url(#toc-reached)"/>
+        <g class="pointer"><path d="M-6 -6 0 -3.5 6 -6 0 7Z"/></g>
+      </svg>
+      
+      <a class="toc-h2" href="#section-1">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span>The draft paper on the desk.</span>
+      </a>
+      
+      <a class="toc-h2" href="#section-2">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span>Add one more sentence.</span>
+      </a>
+      
+      <a class="toc-h2" href="#notes">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span><span class="localized" lang="zh-CN">注释</span><span class="localized" lang="en">Notes</span></span>
+      </a>
+      
+      <a class="toc-h2" href="#references">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span><span class="localized" lang="zh-CN">参考文献</span><span class="localized" lang="en">References</span></span>
+      </a>
+      
+    </div>
+  </nav>
+</details>
+
+  <div class="prose"><p>Imagine I wrote four numbers on the blackboard, and you wrote &quot;10&quot; next to them, while the student next to you wrote &quot;34.&quot; The teacher walks in, looks at the blackboard, and asks me what the question was.</p>
+<p>I only said one sentence.</p>
+<blockquote translate="no">
+<p>请把这个数列再写一项。</p>
+</blockquote>
+<h2 id="section-1">The draft paper on the desk.</h2>
+<p>The rules you're using are likely <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">a_n = 2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span>. Your classmate pushed a sheet of paper across the table, with another formula written on it.<sup class="footnote-ref"><a id="fnref-1-1" href="#fn1" data-en-label="Footnote 1" aria-label="注释 1">1</a></sup></p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mi>n</mi><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b_n = 2n + (n-1)(n-2)(n-3)(n-4)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mclose">)</span></span></span></span></span><p>Substitute the first four values into the expression one by one, and you'll find that the product always contains a zero. However, in the fifth term, all four factors are non-zero for the first time.</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mn>5</mn></msub><mo>=</mo><mn>10</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>34</mn></mrow><annotation encoding="application/x-tex">b_5 = 10 + 4 \times 3 \times 2 \times 1 = 34</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">34</span></span></span></span></span><p>Use a few lines Python This allows you to print both writing styles side by side.</p>
+<pre><code class="language-python"><span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">6</span>):
+    a = <span class="hljs-number">2</span> * n
+    b = a + (n - <span class="hljs-number">1</span>) * (n - <span class="hljs-number">2</span>) * (n - <span class="hljs-number">3</span>) * (n - <span class="hljs-number">4</span>)
+    <span class="hljs-built_in">print</span>(n, a, b)
+</code></pre>
+<h2 id="section-2">Add one more sentence.</h2>
+<p>If I added the phrase &quot;add two each time,&quot; you would have a valid reason to point out that your classmate wrote something incorrectly. What's strange is that none of the four numbers on the blackboard have changed.</p>
+<p>Wittgenstein also wrote about a student's example of continuing a sequence in his book, *Philosophical Investigations*. <a class="citation" id="cite-1-1" href="#ref-1" data-en-label="Reference 1, §185" aria-label="参考文献 1，§185">[1, §185]</a> The next time I encounter a question like this, I think I will first ask the person who posed the question whether they can write out the omitted part on the blackboard.</p>
+<section class="endnotes" aria-labelledby="notes"><h2 id="notes"><span class="localized" lang="zh-CN">注释</span><span class="localized" lang="en">Notes</span></h2>
+<ol>
+<li id="fn1" class="footnote-item"><p>Here, we start counting from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, so the first item is 2. <a class="note-back" href="#fnref-1-1" data-en-label="Back to footnote 1" aria-label="返回注释 1的引用处">↩︎</a></p>
+</li>
+</ol>
+</section>
+<section class="endnotes" aria-labelledby="references"><h2 id="references"><span class="localized" lang="zh-CN">参考文献</span><span class="localized" lang="en">References</span></h2>
+<ol>
+<li id="ref-1">路德维希·维特根斯坦，《哲学研究》，第一部分，第 185 节。 <a class="note-back" href="#cite-1-1" data-en-label="Back to citation 1" aria-label="返回参考文献 1的引用处">↩︎</a></li></ol>
+</section>
+</div>
+  <nav class="post-nav flex justify-between gap-8" aria-label="相邻文章" data-en-label="Post navigation">
+    <a href="/journal/posts/test/"><span><span class="localized" lang="zh-CN">上一篇</span><span class="localized" lang="en">Previous post</span></span><span class="localized" lang="zh-CN">自由意志是否存在</span><span class="localized" lang="en">Test post</span></a>
+    
+    
+  </nav>
+</article>
+</template>
+
+<article class="inner reading" lang="zh-CN" data-version="zh-CN" data-description="假如我在黑板上写下四个数，你接着写了 10，同桌却写了 34。老师走进来，看了看黑板，问我出题时说了什么。">
   <header class="post-heading">
     <h1>2、4、6、8，下一项一定是 10 吗？</h1>
     <div class="flex items-center gap-x-5 gap-y-2 flex-wrap mt-4">
@@ -118,6 +238,15 @@
 
       <span class="edition-info" translate="no">
         <span class="original-language"><span class="localized" lang="zh-CN">中文原文</span><span class="localized" lang="en">Original in Chinese</span></span>
+        
+        <span class="version-switch">
+          
+          
+          
+          <a href="?read=en" hreflang="en" lang="en">English</a>
+          
+          
+        </span>
         
       </span>
     </div>
@@ -195,6 +324,124 @@
   </nav>
 </article>
 
+
+<script>
+  (() => {
+    const main = document.getElementById('main')
+    const versions = new Map(pageNodes('article[data-version]').map(node => [node.lang, node]))
+    const description = document.querySelector('meta[name="description"]')
+
+    // Pair paragraphs, equations and code blocks within each section. A change
+    // in one section must not shift the matches in the rest of the article.
+    function landmarks(article) {
+      const blocks = new Map()
+      const counts = new Map()
+      let section = ''
+      for (const node of article.querySelectorAll('.prose > :not(.endnotes), .endnotes > h2, .endnotes > ol > li')) {
+        if (node.id) {
+          section = node.id
+          counts.clear()
+          blocks.set(section, node)
+        } else {
+          const kind = node.tagName
+          const index = counts.get(kind) || 0
+          blocks.set(section + '/' + kind + index, node)
+          counts.set(kind, index + 1)
+        }
+      }
+      return blocks
+    }
+
+    function readingPosition(current) {
+      const limit = () => document.documentElement.scrollHeight - innerHeight
+      if (scrollY <= 1) return
+      if (limit() - scrollY <= 1) return () => scrollTo({ top: limit(), behavior: 'instant' })
+      if (current.querySelector('.prose').getBoundingClientRect().top > 100) return
+
+      // Use what is actually on screen. The URL can still point to a section
+      // the reader left several pages ago.
+      const progress = scrollY / limit()
+      const source = Array.from(landmarks(current), ([key, node]) => [key, node.getBoundingClientRect()])
+      return next => {
+        const target = landmarks(next)
+        let above
+        for (const [key, rect] of source) {
+          const match = target.get(key)
+          if (!match) continue
+          // Ignore a sliver of the preceding line at a rounded scroll offset.
+          if (rect.bottom <= 2) {
+            above = { top: rect.top, match }
+            continue
+          }
+          const other = match.getBoundingClientRect()
+          let delta = other.top - rect.top
+          if (rect.top < 0 && rect.height) {
+            // Keep the same fraction of a long paragraph above the viewport.
+            delta = other.top - rect.top * other.height / rect.height
+          } else if (above && rect.top > 100) {
+            // Different paragraph counts: interpolate between shared landmarks.
+            const start = above.match.getBoundingClientRect().top
+            delta = start - above.top * (other.top - start) / (rect.top - above.top)
+          }
+          scrollBy({ top: delta, behavior: 'instant' })
+          return
+        }
+        scrollTo({ top: progress * limit(), behavior: 'instant' })
+      }
+    }
+
+    function showVersion(restore) {
+      const language = readingLanguage()
+      document.documentElement.dataset.read = language
+      const current = main.querySelector('article')
+      const next = versions.get(language)
+      if (current === next) return restore?.(next)
+      const spare = next.parentNode
+      current.replaceWith(next)
+      spare.append(current)
+      main.classList.toggle('with-contents', !!next.querySelector('.toc'))
+      document.title = versionTitles.get(language)
+      description.content = next.dataset.description
+      restore?.(next)
+      document.dispatchEvent(new Event('article-change'))
+    }
+
+    function selectVersion(language, restore) {
+      const url = new URL(location.href)
+      if (language) url.searchParams.set('read', language)
+      else url.searchParams.delete('read')
+      const next = versions.get(readingLanguage(url))
+      if (url.hash && !next.parentNode.querySelector('#' + CSS.escape(url.hash.slice(1)))) url.hash = ''
+      if (language) history.pushState(null, '', url)
+      else history.replaceState(history.state, '', url)
+      showVersion(restore)
+    }
+
+    main.addEventListener('click', event => {
+      const link = event.target.closest('.version-switch a')
+      if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      const previous = main.querySelector('article')
+      selectVersion(link.hreflang === 'zh-CN' ? 'zh' : link.hreflang, readingPosition(previous))
+      main.querySelector('.version-switch a[hreflang="' + previous.lang + '"]').focus({ preventScroll: true })
+    })
+    let pendingPosition
+    document.addEventListener('ui-language-changing', () => {
+      pendingPosition = readingPosition(main.querySelector('article'))
+    })
+    document.addEventListener('ui-language-change', () => {
+      selectVersion(null, pendingPosition)
+      pendingPosition = undefined
+    })
+    document.addEventListener('ui-language-restore', () => {
+      showVersion(pendingPosition)
+      pendingPosition = undefined
+    })
+    window.addEventListener('popstate', () => showVersion())
+    showVersion()
+    document.documentElement.classList.remove('selecting-version')
+  })()
+</script>
 
 
   </main>
