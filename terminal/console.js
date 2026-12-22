@@ -29,7 +29,12 @@ new ResizeObserver(resize).observe($('#tty'))
 const worker = new Worker('./machine.js', { type: 'module' })
 let ready = false
 let feeding
-const watchdog = setTimeout(failure, 60000)
+let watchdog
+function waitForBoot() {
+  clearTimeout(watchdog)
+  watchdog = setTimeout(failure, 90000)
+}
+waitForBoot()
 function failure() {
   clearTimeout(watchdog)
   ready = false
@@ -49,6 +54,11 @@ term.onResize(size => worker.postMessage({ type: 'resize', size }))
 worker.onerror = failure
 worker.onmessage = ({ data }) => {
   if (data.type === 'failure') return failure()
+  if (['progress', 'boot', 'running'].includes(data.type)) waitForBoot()
+  if (data.type === 'progress') {
+    $('#progress').textContent = text('正在读取系统镜像… ', 'Loading system image… ') +
+      (data.received / 1048576).toFixed(1) + ' MiB'
+  }
   if (data.type === 'boot') {
     $('#progress').textContent = '[ OK ]  Linux boot header\n[ OK ]  /home/guest/articles  (' + data.count + ')'
   }

@@ -22,12 +22,29 @@ async function load(file) {
   return response
 }
 
+// Report decoded bytes, since static hosts differ in how they serve gzip.
+let received = 0
+let reported = 0
+async function image(file) {
+  const response = await load(file)
+  const progress = new TransformStream({
+    transform(chunk, controller) {
+      received += chunk.byteLength
+      if (performance.now() - reported >= 250) {
+        reported = performance.now()
+        postMessage({ type: 'progress', received })
+      }
+      controller.enqueue(chunk)
+    },
+  })
+  return new Response(response.body.pipeThrough(progress)).arrayBuffer()
+}
+
 async function boot({ language, about, exampleId }) {
   const [bios, video, kernel, system, posts, library, example] = await Promise.all([
-    ...['seabios.bin', 'vgabios.bin', 'vmlinuz'].map(file => load(file).then(r => r.arrayBuffer())),
+    ...['seabios.bin', 'vgabios.bin', 'vmlinuz'].map(image),
     // Some hosts send the file as gzip content, others as an encoded response.
-    load('system.gz').then(async r => {
-      const data = await r.arrayBuffer()
+    image('system.gz').then(data => {
       if (new DataView(data).getUint16(0) !== 0x1f8b) return data
       return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     }),
