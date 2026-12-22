@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>许可与源码 · Licenses &amp; source · m310ct</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.7 system-ui, sans-serif; max-width: 42rem; margin: 10vh auto; padding: 0 1rem; }
+  h1 { font-size: 1.35rem; }
+  pre { overflow: auto; }
+</style>
+<main>
+  <h1><span lang="zh-CN">小电脑</span> · Alpine Linux 3.22 / x86</h1>
+  <ul>
+    <li><a href="./licenses.txt"><span lang="zh-CN">许可声明和构建说明</span> · Licenses and build instructions</a></li>
+    <li><a download href="./sources.tar"><span lang="zh-CN">源码、补丁和配置</span> · Sources, patches and configuration</a></li>
+    <li>Linux 6.12 · <a download href="./linux-6.12.tar.xz.1">1 / 3</a> · <a download href="./linux-6.12.tar.xz.2">2 / 3</a> · <a download href="./linux-6.12.tar.xz.3">3 / 3</a></li>
+  </ul>
+  <p lang="zh-CN">将四个压缩包文件保存到同一目录，依次执行以下命令。</p>
+  <p>Save all four archive files in one folder, then run these commands.</p>
+  <pre>tar xf sources.tar
+cat linux-6.12.tar.xz.[123] &gt; linux-lts/linux-6.12.tar.xz</pre>
+</main>
+</html>

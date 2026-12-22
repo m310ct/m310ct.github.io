@@ -1,0 +1,1 @@
+{"mathematics":null,"mathematics/pi.py":"\"\"\"How many terms buy one more decimal place?\"\"\"\nfrom math import pi\n\ndef leibniz(n):\n    return 4 * sum((-1)**k / (2*k + 1) for k in range(n))\n\nfor n in (10, 100, 1000, 10000):\n    x = leibniz(n)\n    print(f\"{n:5}   {x:.8f}   error {abs(pi-x):.8f}\")\n"}

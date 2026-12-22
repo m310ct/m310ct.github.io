@@ -1,0 +1,122 @@
+@font-face { font-family: DOS; src: url('../assets/dos.ttf'); font-display: swap; }
+* { box-sizing: border-box; }
+[hidden], html[lang="en"] .localized[lang="zh-CN"], html[lang="zh-CN"] .localized[lang="en"],
+.keys, .leave, .expanded .enter { display: none; }
+.expanded .leave { display: inline; }
+:root {
+  color-scheme: dark;
+  --page: #101111; --text: #abb4b1; --focus: #70e4b2; --shadow: #08120d;
+  --bezel: #272d2b; --edge: #46504d; --ink: #b8c6bf; --vent: #121715;
+  --glass: #091412;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --page: #f7f7f2; --text: #546058; --focus: #007956; --shadow: #a9b7a8;
+  --bezel: #d8dfd3; --edge: #adb9b2; --ink: #39463e; --vent: #7d8b80;
+}
+body {
+  margin: 0; background: var(--page); color: var(--text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+main {
+  width: min(1080px, 94vw); margin: auto; height: 100vh; height: min(100dvh, 860px);
+  display: flex; flex-direction: column; padding: clamp(4px, 3vh, 36px) 0;
+}
+@media (min-height: 861px) { main { margin-top: calc((100dvh - 860px) / 2); } }
+header, footer, .controls, .bezel, .model, button, header a { display: flex; align-items: center; }
+header, footer { justify-content: space-between; flex: none; padding: 0 5px; height: 48px; }
+button, a {
+  appearance: none; background: none; border: none; color: inherit; text-decoration: none;
+  padding: 0; gap: 7px; font: inherit; min-height: 42px; cursor: pointer;
+}
+button[hidden] { display: none; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button:hover, a:hover { color: var(--focus); }
+.controls { gap: 24px; }
+header svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.machine {
+  flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column;
+  background: var(--bezel); border: 1px solid var(--edge); border-radius: 22px;
+  padding: 16px 16px 0; box-shadow: inset 0 2px 1px #ffffff12, 0 4px 0 var(--vent), 0 10px 30px #0001;
+}
+.glass {
+  position: relative; background: var(--glass); border-radius: 11px; flex: 1; min-height: 0;
+  box-shadow: inset 0 0 0 3px #060d0b, 0 1px 1px #ffffff24, 0 -3px 1px #0005; overflow: hidden;
+}
+.glass::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, #0001, #0001 1px, transparent 1px, transparent 4px);
+  box-shadow: inset 0 0 46px #0005;
+}
+#tty, #boot { position: absolute; inset: clamp(14px, 3vw, 32px); }
+#tty { visibility: hidden; }
+.ready #tty { visibility: visible; }
+#boot { font: 15px/1.7 Menlo, monospace; color: #a0c6b8; }
+.boot-title { color: #8ffbc0; font: 48px/1 DOS, monospace; margin-bottom: 16px; }
+#progress { margin-top: 1.7em; font: inherit; color: #cef5da; white-space: pre-wrap; overflow-wrap: anywhere; }
+#retry { color: #8ffbc0; text-decoration: underline; }
+.xterm { height: 100%; }
+.xterm .xterm-viewport { background-color: var(--glass); }
+.xterm:focus-visible { outline: none; }
+.xterm .xterm-helpers textarea { font-size: 16px; }
+.bezel { height: 64px; padding-inline: 12px; }
+.model { gap: 13px; font: 24px/1 DOS, monospace; color: var(--ink); }
+.model i { width: 9px; height: 6px; background: #e7b66b; border-radius: 1px; box-shadow: 0 0 0 3px var(--vent); }
+.ready .model i { background: #79ffb5; box-shadow: 0 0 8px #59ffa6, 0 0 0 3px var(--vent); }
+.vents { height: 15px; width: 72px; margin: 0 30px 0 auto; background: repeating-linear-gradient(105deg, var(--vent), var(--vent) 3px, transparent 3px,transparent 6px); }
+.mascot { position: relative; align-self: flex-end; margin-bottom: 6px; }
+.pet { display: block; height: 53px; }
+.carrot { position: absolute; width: 20px; right: 96%; bottom: 3px; opacity: 0; }
+.fed .carrot { opacity: 1; }
+footer { font-size: 13px; }
+footer a { display: flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+#status { font-family: Menlo, monospace; font-size: 12px; }
+dialog { background: var(--page); border: 1px solid var(--edge); border-radius: 12px; padding: 22px; color: inherit; }
+dialog p { margin: 0 0 14px; }
+dialog button { display: inline-flex; padding-inline: 10px; }
+dialog button:last-child { color: var(--focus); float: right; }
+dialog::backdrop { background: #0008; }
+.keys { justify-content: space-evenly; margin-top: 6px; }
+.keys button { padding: 0 8px; font-family: monospace; }
+@media (pointer: coarse) { .keys:not([hidden]) { display: flex; } }
+.expanded main, html:fullscreen main { margin: 0; height: 100dvh; width: 100%; padding: 0; }
+.expanded .machine { border-radius: 0; border: 0; padding: 0; }
+.expanded footer { display: none; }
+.expanded header { height: 40px; padding-inline: 14px; }
+@media (max-width: 640px), (max-height: 490px) {
+  main { width: 100%; margin: 0; padding: 0 6px; height: 100dvh; }
+  .machine { padding: 7px 7px 0; border-radius: 14px; }
+  .bezel { height: 47px; }
+  .pet { height: 40px; }
+  .model { font-size: 20px; }
+  #tty, #boot { inset: 14px 10px; }
+  #boot { font-size: 12px; }
+  footer, #status { font-size: 11px; }
+  footer { height: 37px; }
+  footer a { min-height: 34px; }
+  header { height: 42px; }
+}
+@media (max-width: 400px) { footer #status { display: none; } }
+@media (max-height: 490px) {
+  footer { display: none; }
+  .machine { padding-bottom: 6px; }
+  .keys { margin: 0; }
+}
+/* Keep the same animated SVG alive when the large bezel is tucked away. */
+.expanded .bezel { position: absolute; top: -38px; left: 43%; height: 36px; padding: 0; pointer-events: none; }
+.expanded .bezel :is(.model, .vents) { display: none; }
+.expanded .mascot { margin: 0; }
+.expanded .pet { height: 35px; }
+@media (max-height: 490px) {
+  .bezel { position: absolute; visibility: hidden; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass { animation: power-on .26s ease-out; }
+  .boot-title span { animation: blink 1s steps(1) infinite; }
+  .fed .carrot { animation: feed 1.35s ease-in both; }
+  .fed .pet { animation: nibble .22s steps(2) 5 alternate; transform-origin: bottom center; }
+  @keyframes power-on { from { transform: scale(.06, .005); } 50% { transform: scale(.99, .008); filter: brightness(3); } }
+  @keyframes blink { 75% { opacity: 0; } }
+  @keyframes feed { 0% { transform: translate(-24px, -8px); } 50% { transform: rotate(-10deg); } 100% { transform: translate(8px,-4px) scale(0); } }
+  @keyframes nibble { to { transform: rotate(-7deg); } }
+}

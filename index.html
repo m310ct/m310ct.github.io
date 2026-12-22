@@ -36,7 +36,7 @@
     
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/site.css?v=67492ff56f4a">
+  <link rel="stylesheet" href="/assets/site.css?v=cd70dd4f656b">
   
   <script defer src="/assets/site.js"></script>
   
@@ -146,6 +146,7 @@
   <div class="introduction">
     <h1>m310ct<span class="cursor" aria-hidden="true"></span></h1>
     <p><span class="localized" lang="zh-CN">关于那些我还没有想明白的问题。</span><span class="localized" lang="en">Notes on questions I haven&#39;t quite figured out.</span></p>
+    <p class="interests"><span class="localized" lang="zh-CN">哲学 · 数学 · 计算机科学</span><span class="localized" lang="en">Philosophy · Mathematics · Computer Science</span></p>
     <div class="socials flex items-center gap-5">
   <a href="https://github.com/m310ct" title="GitHub" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg></a>
   <a href="mailto:0x310ct@gmail.com" title="发送邮件" data-en-title="Send email" aria-label="发送邮件" data-en-label="Send email"><svg class="icon"><use href="#mail"/></svg></a>
@@ -153,7 +154,8 @@
 </div>
 
   </div>
-  <svg class="desk" viewBox="0 0 188 122" fill="none" shape-rendering="crispEdges" role="img" aria-label="老电脑、咖啡和一只碎斑侏儒兔。白天戴月桂冠，夜晚戴黑客帽。" data-en-label="A vintage computer, coffee and a spotted dwarf rabbit with a laurel wreath by day and a black hacker hat by night." xmlns="http://www.w3.org/2000/svg">
+  <div class="desk-scene">
+    <svg class="desk" viewBox="0 0 188 122" fill="none" shape-rendering="crispEdges" role="img" aria-label="老电脑、咖啡和碎斑侏儒兔图图。白天戴月桂冠，夜晚戴黑客帽。" data-en-label="A vintage computer, coffee and Tutu, a spotted dwarf rabbit with a laurel wreath by day and a black hacker hat by night." xmlns="http://www.w3.org/2000/svg">
   <style>
     svg:root { --accent: #299c73; --art-line: #639684; --shadow: #072d2438; }
     @media (prefers-reduced-motion: no-preference) {
@@ -223,7 +225,25 @@
   <path fill="url(#glass)" d="M60 27h40v1h3v2h1v28h-1v2h-3v1H59v-1h-2v-2h-1V31h1v-2h3z"/>
   <path fill="#317564" opacity=".65" d="M58 32h1v-2h3v-1h18v1H64v1h-3v2h-1v6h-2zM101 52h1v5h-1v1h-3v-1h2v-2h1z"/>
   <path fill="url(#scan)" d="M57 30h46v28H57z"/>
-  <path fill="#60ffac" d="M68 37h4v2h2v2h2v2h2v3h-2v2h-2v2h-2v2h-4v-3h2v-2h2v-2h2v-1h-2v-2h-2v-2h-2zM80 49h11v3H80z"/>
+  <path class="terminal-prompt" fill="#60ffac" d="M68 37h4v2h2v2h2v2h2v3h-2v2h-2v2h-2v2h-4v-3h2v-2h2v-2h2v-1h-2v-2h-2v-2h-2zM80 49h11v3H80z"/>
+  <g class="rabbit-monitor" display="none" fill="#76ffb8" aria-hidden="true" translate="no">
+    
+    <g data-event="sniff" transform="translate(59 39)">
+      <path d="M0 -5h1v1h1v1h1v1h-1v1h-1v1H0v-1h1v-1h1v-1H1v-1H0z"/>
+      <text transform="translate(4.5 0) scale(.84 1)">sniff</text>
+      <text transform="translate(42 0) scale(.87 1)" text-anchor="end" fill="#d1ffdf"></text>
+      <path class="pulse" display="none" d="M30 -2h3v-2h1v-2h1v2h1v3h1v-1h5v1h-4v1h-3v-3h-1v2h-4z"/>
+    </g>
+    
+    <g data-event="blink" transform="translate(59 49)">
+      <path d="M0 -5h1v1h1v1h1v1h-1v1h-1v1H0v-1h1v-1h1v-1H1v-1H0z"/>
+      <text transform="translate(4.5 0) scale(.84 1)">blink</text>
+      <text transform="translate(42 0) scale(.87 1)" text-anchor="end" fill="#d1ffdf"></text>
+      <path class="pulse" display="none" d="M30 -2h3v-2h1v-2h1v2h1v3h1v-1h5v1h-4v1h-3v-3h-1v2h-4z"/>
+    </g>
+    
+    <path d="M59 54h5v1h-5z"/>
+  </g>
   </g>
   <path fill="#e5f5de" d="M83 75h25v3H83zM52 73h7v7h-7z"/>
   <path fill="#6f9688" d="M82 73h27v3H82zM52 72h7v7h-7z"/>
@@ -364,7 +384,15 @@
   </g>
 </svg>
 
+    
+    <a class="computer-switch" href="/terminal/" aria-label="启动 Linux 终端" data-en-label="Boot the Linux terminal"
+      title="开机" data-en-title="Power on"></a>
+    
+    <button hidden type="button" class="rabbit-toggle" aria-pressed="false"
+      aria-label="图图动鼻子和眨眼的倒计时" data-en-label="Tutu’s sniff and blink countdown"></button>
+  </div>
 </section>
+<script type="module" src="/assets/rabbit.js"></script>
 
 <section class="feed" aria-labelledby="feed-title">
   <h2 id="feed-title"><span class="localized" lang="zh-CN">最新文章</span><span class="localized" lang="en">Recent posts</span></h2>

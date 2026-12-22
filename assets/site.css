@@ -732,9 +732,33 @@ html[lang="en"] #language { font: inherit; font-size: .875rem; font-weight: 500;
 }
 .cursor { display: inline-block; width: .46em; height: .09em; background: var(--accent); margin: 0 0 -.07em .04em; }
 .introduction p { margin: .95rem 0 .85rem; color: var(--body); font-size: 1.0625rem; line-height: 1.8; }
+.introduction p:has(+ .interests) { margin-bottom: .3rem; }
+.introduction .interests {
+  margin-block: 0 .65rem; color: var(--dim);
+  font-size: clamp(.8125rem, 4.55cqi, .875rem); line-height: 1.6; text-wrap: balance;
+}
+.interests [lang="zh-CN"] { letter-spacing: .04em; word-spacing: .1em; }
 .socials { color: var(--dim); gap: 1.1rem; }
 .socials .icon { width: 1.25rem; height: 1.25rem; }
-.desk { width: 32%; margin: 0 1.4% 0 3%; overflow: visible; }
+.desk-scene { position: relative; width: 32%; margin: 0 1.4% 0 3%; }
+.desk { width: 100%; overflow: visible; }
+.computer-switch {
+  position: absolute; inset: 9% 28% 10% 24%;
+  clip-path: polygon(0 6%, 25% 0, 100% 0, 100% 75%, 80% 83%, 80% 100%, 0 100%);
+}
+.desk-scene:has(.computer-switch:is(:hover, :focus-visible)) .screen {
+  filter: brightness(1.35) drop-shadow(0 0 3px #50ffac88);
+}
+/* Hit area follows the rabbit, including both ears, in the 188 × 122 viewBox. */
+.rabbit-toggle {
+  position: absolute; left: 73%; top: 28%; width: 24%; height: 53%;
+  cursor: pointer; touch-action: manipulation;
+}
+.rabbit-monitor { font: 8px var(--pixel); user-select: none; }
+.desk-scene:has([aria-pressed="true"]) .terminal-prompt { display: none; }
+.desk-scene:has([aria-pressed="true"]) .rabbit-monitor,
+.rabbit-monitor .active .pulse { display: inline; }
+.rabbit-monitor .active { fill: #fff8b7; }
 
 /* The rabbit sits on the last 4. The scene uses a 210-unit pixel grid. */
 #main:has(.lost) { display: grid; place-items: center; }
@@ -980,6 +1004,12 @@ footer.wrap { padding-block: 1.6rem 2.6rem; margin-top: 2.6rem; font: .875rem/1.
 .prose code { font: .92em/1.75 var(--mono); }
 .prose :not(pre) > code { color: var(--accent); background: var(--panel); border: 1px solid var(--border); padding: .1em .28em; border-radius: 4px; }
 .prose pre { border: 1px solid var(--border); background: var(--panel); overflow: auto; padding: 1.1rem 1.25rem; border-radius: 6px; line-height: 1.6; }
+.code-example { margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); }
+.code-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 1.25rem; color: var(--dim); font: .82rem/1.4 var(--mono); }
+.code-actions a { display: inline-flex; align-items: center; gap: .55rem; min-height: 42px; font-family: inherit; text-decoration: none; }
+.code-actions svg { width: 1em; height: 1em; }
+.code-actions a:hover { text-decoration: underline; }
+.code-example pre { border: 0; border-top: 1px solid var(--border); border-radius: 0 0 6px 6px; margin: 0; }
 .hljs-comment { color: var(--dim); }
 .hljs-string, .hljs-attr, .hljs-selector-class, .hljs-built_in { color: var(--accent); }
 .hljs-keyword, .hljs-literal, .hljs-variable { color: #d2a2ff; }
@@ -1015,7 +1045,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 5rem); }
   .hero { min-height: 16rem; }
-  .desk { margin-right: 0; width: 39%; }
+  .desk-scene { margin-right: 0; width: 39%; }
   .introduction p { font-size: 1rem; max-width: 24rem; }
   #nav { gap: 1.25rem; font-size: 1.125rem; }
   .tools { gap: .875rem; margin-left: 1.25rem; }
@@ -1039,7 +1069,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .introduction p { margin: .65rem auto; font-size: 1rem; max-width: 23em; text-wrap: balance; }
   .hero .socials { justify-content: center; }
   .socials .icon { width: 1.28rem; height: 1.28rem; }
-  .desk { width: min(70%, 15rem); margin: 0; }
+  .desk-scene { width: min(70%, 15rem); margin: 0; }
   .feed { padding-top: 1.65rem; }
   .section-title { font-size: 1.18rem; gap: .36rem; }
   .entry { padding-block: .875rem; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .8rem; }
@@ -1055,6 +1085,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 360px) {
   .site-header .wrap { width: calc(100% - 2rem); }
+  .introduction .interests { max-width: none; margin-inline: -.375rem; }
   .brand { font-size: 1.5rem; gap: .4rem; }
   .tools { gap: .625rem; }
 }

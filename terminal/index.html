@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <base href="/terminal/">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="robots" content="noindex">
+  <title>ttyS0 · m310ct</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    const root = document.documentElement
+    root.lang = /^zh\b/i.test(navigator.language) ? 'zh-CN' : 'en'
+    try {
+      const language = localStorage.getItem('ui-language')
+      if (language === 'en' || language === 'zh-CN') root.lang = language
+      if (localStorage.getItem('theme') === 'light') root.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./xterm.css">
+  <link rel="stylesheet" href="./terminal.css">
+  <script type="module" src="./console.js"></script>
+</head>
+<body>
+  <main data-about="我是 m310ct。 两年前我给 Hexo 写了个主题，叫 Hexploit。这次想把博客重新搭起来，翻出旧仓库，连字体文件都还在。 页头用的就是那份 Perfect DOS VGA 437.ttf。首页那台小电脑是这次新添的。 电脑旁的碎斑侏儒兔叫图图，是本站的吉祥物。白天它去柏拉图的学园听课，夜里回来敲代码。切换一下首页的明暗模式，看看它戴了什么。" data-about-en="I&#39;m m310ct. Two years ago I made a Hexo theme called Hexploit. When I decided to start blogging again, I dug up the old repository. Even the font files were still there. The header uses that same font, Perfect DOS VGA 437.ttf. The little computer on the home page is new. The spotted dwarf rabbit beside it is Tutu (图图), the site&#39;s mascot. By day it studies at Plato’s Academy. At night it comes home to write code. Switch between light and dark mode on the home page and watch what happens to its hat.">
+    <header>
+      <a href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="localized" lang="zh-CN">首页</span><span class="localized" lang="en">Home</span></a>
+      <div class="controls">
+        <button id="restart"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.2 11a9 9 0 1 1 1.6 6"/></svg><span class="localized" lang="zh-CN">重启</span><span class="localized" lang="en">Restart</span></button>
+        <button id="expand"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span class="enter"><span class="localized" lang="zh-CN">全屏</span><span class="localized" lang="en">Full screen</span></span><span class="leave"><span class="localized" lang="zh-CN">退出全屏</span><span class="localized" lang="en">Exit full screen</span></span></button>
+      </div>
+    </header>
+    <section class="machine">
+      <div class="glass">
+        <div id="tty" translate="no"></div>
+        <div id="boot" role="status">
+          <div class="boot-title">m310ct<span>_</span></div>
+          <div>i686 &nbsp; / &nbsp; 256 MiB &nbsp; / &nbsp; ttyS0</div>
+          <pre id="progress"><span class="localized" lang="zh-CN">正在读取系统镜像…</span><span class="localized" lang="en">Loading system image…</span></pre>
+          <button id="retry" hidden><span class="localized" lang="zh-CN">重新开机</span><span class="localized" lang="en">Try again</span></button>
+        </div>
+      </div>
+      <div class="bezel">
+        <div class="model"><i></i>m310ct</div>
+        <div class="vents"></div>
+        <div class="mascot" aria-hidden="true">
+          <svg class="carrot" viewBox="0 0 18 19" shape-rendering="crispEdges">
+            <path fill="#6fd98e" d="M11 5V1h2v3h1V0h2v3h2v2h-4v3z"/>
+            <path fill="#e78138" d="M10 4h3v2h2v4h-2v2h-3v2H7v2H4v2H1v-3h2v-3h2V9h2V6h3z"/>
+            <path fill="#ffbf63" d="M10 5h2v2H9v2H7V7h3zM4 13h2v2H4z"/>
+          </svg>
+          <svg class="pet" viewBox="-1 -11 42 61" shape-rendering="crispEdges">  <style>
+    /* Inline follows the blog. Opened on its own, the SVG follows the device. */
+    .rabbit .rabbit-day { display: none; }
+    html[data-theme="light"] .rabbit .rabbit-day { display: inline; }
+    html[data-theme="light"] .rabbit .rabbit-night { display: none; }
+    @media (prefers-color-scheme: light) {
+      svg:root .rabbit-day { display: inline; }
+      svg:root .rabbit-night { display: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .rabbit .rabbit-eyes { animation: rabbit-blink 7s steps(1,end) infinite; }
+      @keyframes rabbit-blink { 96% { opacity: 0; } 98% { opacity: 1; } }
+      .rabbit .rabbit-nose { animation: rabbit-sniff 4.8s steps(1,end) infinite; }
+      @keyframes rabbit-sniff { 62%, 69% { transform: translateY(-1px); } 65%, 72% { transform: none; } }
+    }
+  </style>
+  <defs>
+    <!-- Terminal mark on the hat and a pair of gold laurel sprigs. -->
+    <path id="rabbit-prompt" d="M0 0h2v1h1v1h1v1H3v1H2v1H0V4h1V3h1V2H1V1H0ZM5 4h4v1H5Z"/>
+    <g id="laurel-sprig">
+      <path fill="#5d411b" d="M3 17H2V15H1V10H3V7H5V5H7V4H9V3H10V2H13V6H12V7H13V10H10V11H9V13H7V14H6V15H5V17Z"/>
+      <path fill="#c98329" d="M2 11H3V13H4V16H3V15H2ZM4 13H5V12H6V11H9V12H8V13H6V14H4ZM3 8H4V7H6V10H5V12H4V11H3ZM6 10H7V9H9V8H12V9H10V10H8V11H6ZM6 6H7V5H9V7H8V8H7V9H6ZM9 5H10V4H11V3H12V5H11V6H9Z"/>
+      <path fill="#f9c545" d="M2 11H3V14H2ZM5 12H6V11H8V12H7V13H5ZM3 8H4V7H5V10H4V9H3ZM7 9H8V8H10V7H12V8H11V9H9V10H7ZM6 6H7V5H8V7H7V8H6ZM9 4H10V3H12V4H11V5H9Z"/>
+      <path fill="#fff09a" d="M2 11H3V12H2ZM6 11H7V12H6ZM4 7H5V8H4ZM8 8H10V9H8ZM6 6H7V7H6ZM10 3H12V4H10Z"/>
+    </g>
+  </defs>
+  <!-- Dwarf rabbit: tucked hind foot, cream coat and broken cocoa markings -->
+  <g class="rabbit">
+    <path fill="var(--shadow)" d="M0 46H39V48H35V49H4V48H0Z"/>
+    <path fill="#112a26" d="M6 12H8V10H11V9H13V7H16V8H18V9H20V10H22V12H24V15H25V16H28V17H30V18H31V19H32V20H33V22H34V23H35V25H36V27H37V30H38V36H37V39H36V41H35V42H34V43H33V44H31V45H28V46H25V47H18V48H16V49H10V48H5V47H3V44H4V43H5V40H4V39H3V37H2V35H1V32H0V26H1V23H2V21H3V20H4V18H5V14H6Z"/>
+
+    <!-- Round flank and feet -->
+    <path fill="#86ac9b" d="M19 17H28V18H30V19H31V20H32V21H33V23H34V24H35V26H36V28H37V36H36V39H35V41H34V42H33V43H31V44H28V45H25V46H17V47H16V48H10V47H5V46H4V44H5V43H6V40H5V39H4V37H3V35H2V32H1V26H2V23H3V21H5V19H19Z"/>
+    <path fill="#c1d5bf" d="M21 17H27V18H30V19H31V20H32V22H33V23H34V25H35V27H36V35H35V38H34V39H33V40H32V41H30V42H28V43H25V42H23V41H22V38H23V36H24V34H22V36H21V38H20V40H18V42H17V44H16V46H14V47H10V46H9V45H7V46H5V43H6V39H5V37H4V36H3V33H2V27H21Z"/>
+    <path fill="#e6edda" d="M21 17H27V18H29V19H31V21H32V23H33V25H34V28H35V34H34V36H33V38H31V39H29V40H25V39H24V37H25V35H26V32H25V33H23V35H22V36H21V38H19V40H18V42H16V44H15V46H11V44H12V39H13V38H17V36H19V34H20V32H22V30H24V27H21Z"/>
+    <path fill="#fcf5df" d="M23 17H27V18H29V19H30V20H31V22H32V24H30V23H28V22H25V20H23Z"/>
+    <path fill="#e7efdb" d="M2 23H5V22H7V29H9V32H12V33H18V32H20V34H18V36H16V37H13V36H9V35H6V34H4V32H2V31H1V26H2Z"/>
+    <path fill="#577e71" d="M4 37H6V38H8V39H10V37H11V39H12V43H11V45H10V47H9V45H10V40H7V39H5V38H4ZM16 46H17V44H18V43H19V41H20V40H21V43H23V44H20V45H18V46H17V47H16Z"/>
+    <path fill="#faf4df" d="M4 44H5V43H7V42H10V44H9V45H8V46H5V45H4ZM10 45H11V43H13V42H16V44H15V46H14V47H10ZM18 44H19V43H23V44H25V45H23V46H18Z"/>
+    <path fill="#93ae99" d="M6 45H7V47H6ZM12 46H13V48H12ZM20 45H21V46H20ZM22 45H23V46H22Z"/>
+    <path fill="#a98970" d="M25 18H28V19H29V20H26V19H25ZM31 34H33V36H32V37H30V35H31ZM28 38H29V39H28Z"/>
+
+    <!-- The ears extend through the hat, outside the brim. -->
+    <path fill="#112a26" d="M3-10H6V-9H8V-8H9V-7H10V-5H11V-3H12V1H13V11H7V10H6V7H5V5H4V2H3V0H2V-3H1V-8H3ZM18 7H19V4H20V1H21V-1H22V-2H23V-3H24V-4H26V-5H28V-6H30V-7H33V-6H34V-1H33V2H32V4H31V6H30V7H29V8H28V10H26V12H24V13H19Z"/>
+    <path fill="#684e41" d="M3-8H7V-7H9V-5H10V-3H11V1H12V10H7V7H6V4H5V2H4V-1H3V-3H2V-8ZM20 6H21V1H22V-1H24V-3H26V-4H28V-5H30V-6H33V-1H32V2H31V4H30V6H29V7H28V8H27V10H25V12H20Z"/>
+    <path fill="#a5876b" d="M3-9H6V-8H8V-7H9V-5H10V-3H11V0H10V-1H9V-3H8V-4H7V-6H6V-7H3ZM20 4H21V1H22V-1H23V-2H24V-3H26V-4H28V-5H30V-6H33V-4H30V-3H28V-2H26V-1H25V1H23V2H22V5H20Z"/>
+    <path fill="#c88976" d="M3-7H5V-6H6V-4H7V-2H8V3H9V6H7V4H6V2H5V1H4V-1H3V-3H2V-6H3ZM24 4H25V2H26V1H27V0H28V-1H29V-2H31V-3H33V-1H32V2H31V4H30V5H29V6H28V7H27V8H26V9H25V8H24Z"/>
+    <path fill="#efb396" d="M2-7H3V-5H4V-3H5V0H6V3H5V2H4V-1H3V-3H2ZM28 4H29V2H30V1H31V0H32V2H31V3H30V5H28Z"/>
+    <path fill="#dcd5ab" d="M3-9H6V-8H4V-7H3ZM6-8H7V-7H6ZM26-4H28V-3H26ZM28-5H30V-4H28ZM30-6H32V-5H30Z"/>
+
+    <!-- White cheeks and the fine line of spots between the ears -->
+    <path fill="#99b7a1" d="M5 19H22V17H24V20H25V23H26V29H24V31H21V33H18V34H10V33H7V32H5V30H3V27H2V22H4V20H5Z"/>
+    <path fill="#d9e4cf" d="M6 14H7V12H9V11H11V10H13V9H14V8H16V9H18V10H19V11H21V12H22V14H23V17H24V22H25V27H24V29H22V30H19V31H16V32H10V31H7V30H5V29H4V27H3V23H4V21H5V20H6Z"/>
+    <path fill="#fcf6e2" d="M5 19H6V14H7V13H9V12H11V11H12V10H14V8H16V9H17V10H19V12H20V13H22V16H20V20H18V22H19V24H14V22H10V23H7V25H4V26H3V23H4V21H5Z"/>
+    <path fill="#9b7b64" d="M6 14H7V12H9V11H12V10H14V12H11V13H8V14ZM15 11H16V10H17V11H19V12H21V13H18V12H15ZM16 14H17V15H16ZM14 13H15V14H14Z"/>
+
+    <!-- Broken eye patches and butterfly-shaped muzzle -->
+    <path fill="#b19779" d="M5 16H7V15H8V16H9V17H10V20H9V22H7V23H6V24H4V21H5ZM17 17H18V16H19V15H20V14H22V15H23V18H24V21H25V24H24V23H22V25H20V24H19V23H18V22H17Z"/>
+    <path fill="#896a57" d="M5 17H6V16H7V17H8V18H9V21H7V22H5V23H4V21H5ZM17 18H18V17H19V16H21V15H22V18H21V19H23V22H22V23H19V22H18V20H17Z"/>
+    <path fill="#b09376" d="M4 26H5V25H7V24H9V23H11V22H15V23H16V24H18V25H20V26H21V29H19V30H15V29H11V30H7V29H5V28H4Z"/>
+    <path fill="#866552" d="M5 26H7V25H9V24H11V23H15V24H17V25H19V26H20V29H17V28H16V27H10V28H8V29H6V28H5Z"/>
+    <path fill="#61483c" d="M10 24H12V23H14V24H15V25H16V26H10ZM6 20H9V21H6ZM18 20H21V21H18Z"/>
+    <path fill="#583f37" d="M12 27H13V29H15V30H13V29H12V30H10V29H12Z"/>
+    <g class="rabbit-nose">
+      <path fill="#523c35" d="M10 26H15V27H14V28H11V27H10Z"/>
+      <path fill="#edaa90" d="M11 26H14V27H13V28H12V27H11Z"/>
+    </g>
+    <g class="rabbit-eyes">
+      <path fill="#111c19" d="M6 18H8V19H9V21H8V22H6ZM18 19H19V18H21V21H20V22H18Z"/>
+      <path fill="#fffcec" d="M6 19H7V20H6ZM19 19H20V20H19Z"/>
+    </g>
+
+    <!-- A tilted black hat, cut around both ears -->
+    <g class="rabbit-night">
+      <path fill="#071a19" d="M0 8H2V7H6V6H7V3H8V0H9V-2H10V-3H12V-4H15V-3H18V-2H21V-3H24V-2H25V0H26V4H27V9H28V10H31V11H33V12H34V15H33V16H31V17H26V16H23V15H19V14H15V13H11V12H8V13H6V14H4V13H2V12H1V11H0Z"/>
+      <path fill="#192f31" d="M7 8V6H8V3H9V0H10V-2H12V-3H15V-2H18V-1H21V-2H24V0H25V4H26V9H27V12H21V10H15V9H10V8Z"/>
+      <path fill="#10191e" d="M9 7V4H10V2H11V0H14V-1H17V0H22V-1H23V3H24V8H22V7H16V6H12V7ZM2 9H7V10H14V11H19V12H25V13H32V15H27V14H22V13H18V12H14V11H7V12H4V11H2Z"/>
+      <path fill="#254643" d="M10 1V-1H11V-2H15V-1H16V0H12V1ZM21 0H23V-1H24V2H23V3H22V2H21Z"/>
+      <path fill="#2a7966" d="M7 6H12V7H18V8H23V9H27V11H22V10H17V9H11V8H7Z"/>
+      <path fill="#439c7d" d="M7 6H12V7H17V8H11V7H7Z"/>
+      <path fill="#407365" d="M1 9H2V8H9V9H14V10H19V11H24V12H28V13H32V14H28V13H23V12H18V11H13V10H8V9H2V10H1ZM16-3H18V-2H16ZM21-2H24V-1H21ZM25 1H26V5H25ZM26 5H27V9H26ZM30 11H32V12H30Z"/>
+      <path fill="#88dfb4" d="M0 9H1V8H2V7H8V8H10V9H6V8H2V9H1V11H0ZM7 6H8V3H9V0H10V-2H11V-3H15V-2H12V-1H11V0H10V3H9V6H8V7H7ZM10 9H14V10H10ZM30 14H33V13H34V15H30Z"/>
+      <use href="#rabbit-prompt" x="12" y="1" fill="#7cfdba"/>
+      <!-- Short, split cloak -->
+      <path fill="#091e1a" d="M24 23H27V20H32V21H34V23H35V24H36V26H37V28H38V30H39V33H36V32H33V34H29V36H27V38H25V40H23V41H21V37H20V34H18V35H16V36H13V37H10V38H6V39H3V40H1V41H0V36H1V33H2V30H4V31H7V32H11V33H16V32H19V31H21V29H23V27H24Z"/>
+      <path fill="#163d35" d="M25 23H28V21H31V22H33V24H34V25H35V27H36V29H37V31H32V33H29V34H26V36H24V38H22V35H21V31H23V28H24V26H25ZM2 34H3V31H4V32H7V33H11V34H16V33H19V34H16V35H13V36H10V37H6V38H3V39H1V37H2Z"/>
+      <path fill="#2e6356" d="M24 26H25V23H29V24H28V26H26V28H24V29H23V30H22V29H23V27H24ZM23 31V30H26V29H28V27H30V25H32V27H31V28H30V29H28V30H26V31ZM22 33H24V34H27V35H25V37H24V36H22ZM3 31H4V32H7V33H12V34H6V33H3ZM2 36H5V35H8V36H6V37H3V38H2ZM31 30H34V29H36V31H33V32H30Z"/>
+      <path fill="#5a9f85" d="M25 23H27V22H30V23H28V24H27V25H25ZM3 31H5V32H3ZM1 38H3V39H2V40H1Z"/>
+    </g>
+
+    <g class="rabbit-day">
+      <use href="#laurel-sprig"/>
+      <use href="#laurel-sprig" transform="translate(28 1) scale(-1 1)"/>
+      <!-- Gold-edged mantle gathered over one shoulder -->
+      <path fill="#112f2b" d="M25 22H27V21H31V22H33V24H35V26H36V29H33V30H30V31H28V32H25V35H24V37H23V40H21V42H14V43H10V44H5V43H4V41H2V38H4V37H7V36H10V35H13V34H16V33H18V31H21V29H23V27H24V25H25Z"/>
+      <path fill="#38705f" d="M26 23H30V22H31V23H33V25H34V27H35V28H32V29H29V30H26V31H24V34H23V36H22V39H21V40H20V41H13V42H9V43H5V41H4V40H3V39H6V38H9V37H12V36H15V35H17V34H19V32H21V30H23V28H25V26H26Z"/>
+      <path fill="#609882" d="M3 38H5V37H8V36H11V35H14V34H17V33H19V34H17V35H15V36H13V37H11V38H8V39H6V40H3ZM23 29H24V27H25V24H26V23H28V22H31V23H29V25H28V26H27V27H25V29H24V30H23ZM28 28H30V27H31V25H33V26H34V27H32V28H30V29H28Z"/>
+      <path fill="#225345" d="M4 40H7V39H10V38H13V36H16V35H21V38H19V39H15V40H11V41H8V42H5V41H4ZM24 30H26V28H28V26H30V24H32V25H31V27H30V28H28V29H26V31H24Z"/>
+      <path fill="#eab74b" d="M5 42H9V41H13V40H20V39H21V38H22V36H23V34H24V37H23V39H22V40H20V41H14V42H10V43H5Z"/>
+      <path fill="#ffdc71" d="M13 35H15V36H16V38H15V39H13V38H14V36H13ZM17 38H20V39H17Z"/>
+    </g>
+
+    <!-- A shared amber clasp -->
+    <path fill="#422f1b" d="M19 28H22V29H23V30H24V33H23V34H22V35H19V34H18V33H17V30H18V29H19Z"/>
+    <path fill="#bd7527" d="M20 29H21V30H22V31H23V32H22V33H21V34H20V33H19V32H18V31H19V30H20Z"/>
+    <path fill="#ffc656" d="M20 29H21V30H22V32H21V33H20V32H18V31H19V30H20Z"/>
+    <path fill="#fff1a3" d="M20 29H21V31H20V32H19V30H20Z"/>
+  </g>
+</svg>
+        </div>
+      </div>
+    </section>
+    <div class="keys" hidden>
+      
+        <button type="button">Esc</button>
+      
+        <button type="button">Tab</button>
+      
+        <button type="button">Ctrl+C</button>
+      
+        <button type="button">←</button>
+      
+        <button type="button">↑</button>
+      
+        <button type="button">↓</button>
+      
+        <button type="button">→</button>
+      
+        <button type="button">↵</button>
+      
+    </div>
+    <footer>
+      <span id="status" role="status"><span class="localized" lang="zh-CN">开机中</span><span class="localized" lang="en">Booting</span></span>
+      <span><span class="localized" lang="zh-CN">仅在浏览器运行 · 刷新后重置</span><span class="localized" lang="en">Runs in this tab · Reload to reset</span></span>
+      <a href="./sources.html" target="_blank" rel="noopener"><span class="localized" lang="zh-CN">许可与源码</span><span class="localized" lang="en">Licenses &amp; source</span></a>
+    </footer>
+    <dialog>
+      <form method="dialog">
+        <p><span class="localized" lang="zh-CN">重启会清空这次会话的文件，继续吗？</span><span class="localized" lang="en">Restart and discard the files from this session?</span></p>
+        <button value="cancel" autofocus><span class="localized" lang="zh-CN">取消</span><span class="localized" lang="en">Cancel</span></button>
+        <button value="restart"><span class="localized" lang="zh-CN">重启</span><span class="localized" lang="en">Restart</span></button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
