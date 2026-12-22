@@ -711,7 +711,7 @@ a:hover, button:hover, .accent { color: var(--accent); }
     transition: top .16s ease-out, background-color .28s ease, box-shadow .16s ease;
   }
 }
-.brand { justify-self: start; font: 1.7rem/1 var(--pixel); color: var(--text); gap: .6rem; }
+.brand { justify-self: start; min-width: 2.5rem; min-height: 2.5rem; font: 1.7rem/1 var(--pixel); color: var(--text); gap: .6rem; }
 .brand svg { width: 1.45rem; color: var(--accent); }
 #nav { gap: 1.75rem; font: 1.25rem/1 var(--pixel); color: var(--dim); }
 html[lang="zh-CN"] #nav { font-family: inherit; font-size: .9375rem; letter-spacing: .04em; }
