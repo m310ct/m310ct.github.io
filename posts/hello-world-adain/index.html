@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello world adain · m310ct</title>
+  <title data-titles="[[&#34;zh-CN&#34;,&#34;Hello world adain · m310ct&#34;],[&#34;en&#34;,&#34;Hello world adain · m310ct&#34;]]">Hello world adain · m310ct</title>
   <meta name="description" content="前几天，我重新打开了两年前的博客。">
   <link rel="icon" href="/assets/favicon.svg?v=rabbit" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="m310ct" href="/rss.xml">
@@ -20,6 +20,9 @@
     const originalTitle = document.title
     function setPageLanguage(language) {
       
+      // The translated byline and footer can wrap differently on narrow screens.
+      if (document.documentElement.lang !== language) document.dispatchEvent(new Event('ui-language-changing'))
+      
       document.documentElement.lang = language
       const title = document.querySelector('title[data-en]')
       if (title) document.title = language === 'en' ? title.dataset.en : originalTitle
@@ -33,6 +36,16 @@
       }
       return nodes
     }
+    
+    const versionTitles = new Map(JSON.parse(document.querySelector('title').dataset.titles))
+    const sourceLang = versionTitles.keys().next().value
+    function readingLanguage() {
+      const preferred = document.documentElement.lang
+      return versionTitles.has(preferred) ? preferred : sourceLang
+    }
+    const firstVersion = readingLanguage()
+    document.title = versionTitles.get(firstVersion)
+    if (firstVersion !== sourceLang) document.documentElement.classList.add('selecting-version')
     
     try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
   </script>
@@ -101,7 +114,89 @@
   </script>
   <main id="main" class="wrap flex-1 with-contents">
     
-<article class="inner reading" lang="zh-CN">
+<template class="edition"><article class="inner reading" lang="en" data-version="en" data-description="A few days ago, I reopened a blog that I hadn&#39;t touched in two years.">
+  <header class="post-heading">
+    <h1>Hello world adain</h1>
+    <div class="flex items-center gap-x-5 gap-y-2 flex-wrap mt-4">
+      <time class="date" datetime="2026-12-23"><svg class="icon"><use href="#calendar"/></svg>2026-12-23</time>
+      
+<div class="tag-list flex flex-wrap gap-x-4 gap-y-2">
+  
+  <a href="/tags/#essays"><span>#</span><span class="localized" lang="zh-CN">随笔</span><span class="localized" lang="en">Essays</span></a>
+  
+</div>
+
+
+      <span class="edition-info" translate="no">
+        <span class="original-language" data-machine="true"><span class="localized" lang="zh-CN">机器翻译自中文</span><span class="localized" lang="en">Machine-translated from Chinese</span></span>
+        
+        <button type="button" class="original-toggle" hidden>
+          <span class="localized" lang="zh-CN">查看原文</span><span class="localized" lang="en">Show original</span>
+        </button>
+        
+      </span>
+    </div>
+  </header>
+  <details class="toc">
+  <summary>
+    <span class="localized" lang="zh-CN">文章目录</span><span class="localized" lang="en">Contents</span>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </summary>
+  <nav aria-label="文章目录" data-en-label="Table of contents">
+    <div class="toc-list">
+      <svg class="toc-track" aria-hidden="true">
+        <clipPath id="toc-reached"><rect width="100%" height="0"/></clipPath>
+        <path class="track"/>
+        <path class="progress" clip-path="url(#toc-reached)"/>
+        <g class="pointer"><path d="M-6 -6 0 -3.5 6 -6 0 7Z"/></g>
+      </svg>
+      
+      <a class="toc-h2" href="#section-1">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span>A blog post from two years ago.</span>
+      </a>
+      
+      <a class="toc-h2" href="#section-2">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span>The changes in recent years.</span>
+      </a>
+      
+      <a class="toc-h2" href="#section-3">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span>Why start blogging again?</span>
+      </a>
+      
+      <a class="toc-h2" href="#section-4">
+        <span class="toc-node" aria-hidden="true"></span>
+        <span>About this new blog.</span>
+      </a>
+      
+    </div>
+  </nav>
+</details>
+
+  <div class="prose"><h2 id="section-1">A blog post from two years ago.</h2>
+<p>A few days ago, I reopened a blog that I hadn't touched in <a href="/old/"> two years. </a></p>
+<p>About two years ago (around the end of 2024), I developed a hexo theme called <a href="https://github.com/m310ct/hexo-theme-hexploit">Hexploit</a>. I continued writing on the blog until July 2025, although I only produced four articles of questionable quality. This project was likely the last one I wrote entirely by hand. Although I used GPT for assistance at the time, the code was all written by myself. Even earlier, I created a personal website, but it's been stored on my cloud storage and I probably would have forgotten about it if I hadn't found it yesterday.</p>
+<h2 id="section-2">The changes in recent years.</h2>
+<p>Over the past year and a half, a lot has happened, and my interests have evolved. While I was previously primarily focused on cybersecurity, my current interests are now centered around philosophy, which also includes considerations for my future university choices. However, I still maintain an interest in computer science. Furthermore, I plan to explore mathematics in more depth in the future.</p>
+<h2 id="section-3">Why start blogging again?</h2>
+<p>It has been almost a year since I last seriously studied computer science or actively participated in online communities like github. This is due to a number of factors. Recently, ChatGPT Astra 6.3 emerged, and out of curiosity, I bought a Pro to try it out. The first thing that came to mind was to revamp a blog project I started two years ago. Now that I've started a blog again, I think I should start writing articles. I feel like this could be a new beginning.</p>
+<h2 id="section-4">About this new blog.</h2>
+<p>This blog was created using Vibecoding. I didn't even need to open VSCode or Neovim during the entire process.</p>
+<p>The blog's content will primarily focus on philosophy, but it will also include some articles on computer science and mathematics.</p>
+<p>I wonder if you've noticed the rabbit on the homepage.[^tutu]</p>
+<p>He is the mascot of this website.</p>
+</div>
+  <nav class="post-nav flex justify-between gap-8" aria-label="相邻文章" data-en-label="Post navigation">
+    
+    
+    <a href="/"><span><span class="localized" lang="zh-CN">返回首页</span><span class="localized" lang="en">Back to home</span></span></a>
+  </nav>
+</article>
+</template>
+
+<article class="inner reading" lang="zh-CN" data-version="zh-CN" data-description="前几天，我重新打开了两年前的博客。">
   <header class="post-heading">
     <h1><span translate="no">Hello world adain</span></h1>
     <div class="flex items-center gap-x-5 gap-y-2 flex-wrap mt-4">
@@ -116,6 +211,10 @@
 
       <span class="edition-info" translate="no">
         <span class="original-language"><span class="localized" lang="zh-CN">中文原文</span><span class="localized" lang="en">Original in Chinese</span></span>
+        
+        <button type="button" class="original-toggle" hidden>
+          <span class="localized" lang="zh-CN">返回译文</span><span class="localized" lang="en">Back to translation</span>
+        </button>
         
       </span>
     </div>
@@ -178,6 +277,118 @@
   </nav>
 </article>
 
+
+<script>
+  (() => {
+    const main = document.getElementById('main')
+    const versions = new Map(pageNodes('article[data-version]').map(node => [node.lang, node]))
+    const description = document.querySelector('meta[name="description"]')
+
+    // Pair paragraphs, equations and code blocks within each section. A change
+    // in one section must not shift the matches in the rest of the article.
+    function landmarks(article) {
+      const blocks = new Map()
+      const counts = new Map()
+      let section = ''
+      for (const node of article.querySelectorAll('.prose > :not(.endnotes), .endnotes > h2, .endnotes > ol > li')) {
+        if (node.id) {
+          section = node.id
+          counts.clear()
+          blocks.set(section, node)
+        } else {
+          const kind = node.tagName
+          const index = counts.get(kind) || 0
+          blocks.set(section + '/' + kind + index, node)
+          counts.set(kind, index + 1)
+        }
+      }
+      return blocks
+    }
+
+    function readingPosition(current) {
+      const limit = () => document.documentElement.scrollHeight - innerHeight
+      if (scrollY <= 1) return
+      if (limit() - scrollY <= 1) return () => scrollTo({ top: limit(), behavior: 'instant' })
+      if (current.querySelector('.prose').getBoundingClientRect().top > 100) return
+
+      // Use what is actually on screen. The URL can still point to a section
+      // the reader left several pages ago.
+      const progress = scrollY / limit()
+      const source = Array.from(landmarks(current), ([key, node]) => [key, node.getBoundingClientRect()])
+      return next => {
+        const target = landmarks(next)
+        let above
+        for (const [key, rect] of source) {
+          const match = target.get(key)
+          if (!match) continue
+          // Ignore a sliver of the preceding line at a rounded scroll offset.
+          if (rect.bottom <= 2) {
+            above = { top: rect.top, match }
+            continue
+          }
+          const other = match.getBoundingClientRect()
+          let delta = other.top - rect.top
+          if (rect.top < 0 && rect.height) {
+            // Keep the same fraction of a long paragraph above the viewport.
+            delta = other.top - rect.top * other.height / rect.height
+          } else if (above && rect.top > 100) {
+            // Different paragraph counts: interpolate between shared landmarks.
+            const start = above.match.getBoundingClientRect().top
+            delta = start - above.top * (other.top - start) / (rect.top - above.top)
+          }
+          scrollBy({ top: delta, behavior: 'instant' })
+          return
+        }
+        scrollTo({ top: progress * limit(), behavior: 'instant' })
+      }
+    }
+
+    function showVersion(restore, showOriginal = false) {
+      const preferred = readingLanguage()
+      const current = main.querySelector('article')
+      const next = versions.get(showOriginal ? sourceLang : preferred)
+      next.querySelector('.original-toggle').hidden = preferred === sourceLang
+      // Retire old per-article language links without losing unrelated parameters
+      // or an anchor shared by the two editions.
+      const url = new URL(location.href)
+      if (url.searchParams.has('read')) url.searchParams.delete('read')
+      if (url.hash && current !== next) {
+        const anchor = '#' + CSS.escape(url.hash.slice(1))
+        if (current.querySelector(anchor) && !next.querySelector(anchor)) url.hash = ''
+      }
+      if (url.href !== location.href) history.replaceState(history.state, '', url)
+      if (current === next) return restore?.(next)
+      const spare = next.parentNode
+      current.replaceWith(next)
+      spare.append(current)
+      main.classList.toggle('with-contents', !!next.querySelector('.toc'))
+      document.title = versionTitles.get(next.lang)
+      description.content = next.dataset.description
+      restore?.(next)
+      document.dispatchEvent(new Event('article-change'))
+    }
+
+    // Checking the source is temporary. Only the site header sets a language.
+    main.addEventListener('click', event => {
+      if (!event.target.closest('.original-toggle')) return
+      const previous = main.querySelector('article')
+      showVersion(readingPosition(previous), previous.lang !== sourceLang)
+      main.querySelector('.original-toggle').focus({ preventScroll: true })
+    })
+    let pendingPosition
+    document.addEventListener('ui-language-changing', () => {
+      pendingPosition = readingPosition(main.querySelector('article'))
+    })
+    function followSiteLanguage() {
+      showVersion(pendingPosition)
+      pendingPosition = undefined
+    }
+    document.addEventListener('ui-language-change', followSiteLanguage)
+    document.addEventListener('ui-language-restore', followSiteLanguage)
+    showVersion()
+    document.documentElement.classList.remove('selecting-version')
+  })()
+</script>
 
 
   </main>
