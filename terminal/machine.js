@@ -1,6 +1,7 @@
 import { V86 } from './libv86.js'
 import { readingFiles, withHome } from './home.js'
 import { loadExample } from './examples.js'
+import { openImages, readImage } from './images.js'
 
 const utf8 = new TextEncoder()
 let vm
@@ -16,8 +17,8 @@ function fail(error) {
 }
 self.onunhandledrejection = event => fail(event.reason)
 
-async function load(file) {
-  const response = await fetch(file)
+async function load(file, options = { cache: 'no-cache' }) {
+  const response = await fetch(file, options)
   if (!response.ok) throw Error(file + ': ' + response.status)
   return response
 }
@@ -25,8 +26,8 @@ async function load(file) {
 // Report decoded bytes, since static hosts differ in how they serve gzip.
 let received = 0
 let reported = 0
-async function image(file) {
-  const response = await load(file)
+async function download(file, options) {
+  const response = await load(file, options)
   const progress = new TransformStream({
     transform(chunk, controller) {
       received += chunk.byteLength
@@ -40,16 +41,23 @@ async function image(file) {
   return new Response(response.body.pipeThrough(progress)).arrayBuffer()
 }
 
+async function content(file, version) {
+  const response = version
+    ? await load(file + '?v=' + version, { cache: 'force-cache' })
+    : await load(file, { cache: 'no-store' })
+  return response.json()
+}
+
 async function boot({ language, about, exampleId }) {
-  const [bios, video, kernel, system, posts, library, example] = await Promise.all([
+  const [manifest, cache] = await Promise.all([load('manifest.json').then(r => r.json()), openImages()])
+  const image = file => readImage(file, manifest.images[file], cache, download)
+  const [bios, video, kernel, system, wasm, posts, library, example] = await Promise.all([
     ...['seabios.bin', 'vgabios.bin', 'vmlinuz'].map(image),
-    // Some hosts send the file as gzip content, others as an encoded response.
-    image('system.gz').then(data => {
-      if (new DataView(data).getUint16(0) !== 0x1f8b) return data
-      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-    }),
-    load('../search.json').then(r => r.json()),
-    load('library.json').then(r => r.json()),
+    image('system.gz').then(data =>
+      new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),
+    image('v86.wasm'),
+    content('../search.json', manifest.articles),
+    content('library.json', manifest.library),
     loadExample(exampleId, load),
   ])
   const files = readingFiles(posts, language, about, library)
@@ -70,7 +78,14 @@ async function boot({ language, about, exampleId }) {
   }
   postMessage({ type: 'boot', count: posts.length })
   vm = new V86({
-    wasm_path: './v86.wasm',
+    async wasm_fn(imports) {
+      try {
+        return (await WebAssembly.instantiate(wasm, imports)).instance.exports
+      } catch {
+        const fallback = await image('v86-fallback.wasm')
+        return (await WebAssembly.instantiate(fallback, imports)).instance.exports
+      }
+    },
     bios: { buffer: bios }, vga_bios: { buffer: video },
     bzimage: { buffer: kernel }, initrd: { buffer: initrd },
     memory_size: 256 * 1024 * 1024,
